@@ -1,6 +1,10 @@
 from django.urls import path
-from .views import res
+from .views import *
 
 urlpatterns = [
-    path('',res)
+    path('add/',addTodo),
+    path('list/',listTodo),
+    path('update/',updateTodo),
+    path('delete/',deleteTodo),
+
 ]
