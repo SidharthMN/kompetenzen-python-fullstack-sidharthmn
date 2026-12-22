@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map &amp; Devices — LeftBehind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f9c015500cf7415e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E97FD',
+        'on-primary': '#192185',
+        'cream': '#FAF8F5',
+        'surface': '#FFFFFF',
+        'on-surface': '#3F414E',
+        'on-surface-muted': '#6B6D7C',
+        'slate-ink': '#3F414E',
+        'muted-slate': '#A1A4B2',
+        'border-subtle': '#E8E4DD',
+        'surface-tinted': '#F3F0EA',
+        'periwinkle': '#8E97FD',
+        'on-periwinkle': '#192185',
+        'periwinkle-container': '#ECEEFF',
+        'on-periwinkle-container': '#192185',
+        'sage-mint': '#6CB28E',
+        'on-sage-mint': '#002113',
+        'sage-container': '#E7F4ED',
+        'on-sage-container': '#003824',
+        'apricot': '#FFC97E',
+        'on-apricot': '#291800',
+        'apricot-container': '#FFF2DF',
+        'on-apricot-container': '#452B00',
+        'deep-midnight': '#03174C',
+        'on-deep-midnight': '#FFFFFF',
+        'midnight-surface': '#11255E',
+        'on-midnight-surface': '#DCE1FF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+        'nav-clearance': '88px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Lora"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'journal-title': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'journal-body': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-cream text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-cream flex flex-col pb-nav-clearance">
+    <!-- Full-screen Vector Map Area -->
+    <section id="map-section" aria-label="Neighborhood vector map" class="relative w-full h-96 overflow-hidden border-b border-border-subtle bg-surface-tinted transition-all duration-state-change">
+      <!-- Detailed Vector Map SVG -->
+      <svg viewBox="0 0 390 384" class="w-full h-full block" role="img" aria-label="Vector map showing Home geofence radius and House Keys pin">
+        <rect width="390" height="384" fill="#F3F0EA"></rect>
+        <!-- Park blocks -->
+        <rect x="24" y="34" width="108" height="86" rx="14" fill="#E7F4ED"></rect>
+        <rect x="262" y="218" width="104" height="94" rx="16" fill="#E7F4ED"></rect>
+        <!-- Building footprints -->
+        <rect x="158" y="42" width="48" height="36" rx="6" fill="#E8E4DD"></rect>
+        <rect x="218" y="42" width="52" height="36" rx="6" fill="#E8E4DD"></rect>
+        <rect x="292" y="48" width="66" height="44" rx="6" fill="#E8E4DD"></rect>
+        <rect x="34" y="152" width="64" height="48" rx="6" fill="#E8E4DD"></rect>
+        <rect x="154" y="148" width="76" height="58" rx="8" fill="#FFFFFF" stroke="#E8E4DD" stroke-width="1.5"></rect>
+        <rect x="262" y="132" width="84" height="56" rx="6" fill="#E8E4DD"></rect>
+        <rect x="44" y="242" width="74" height="52" rx="6" fill="#E8E4DD"></rect>
+        <!-- Streets -->
+        <path d="M0 112 H390" stroke="#FFFFFF" stroke-width="12"></path>
+        <path d="M0 218 H390" stroke="#FFFFFF" stroke-width="10"></path>
+        <path d="M0 324 H390" stroke="#FFFFFF" stroke-width="8"></path>
+        <path d="M138 0 V384" stroke="#FFFFFF" stroke-width="12"></path>
+        <path d="M248 0 V384" stroke="#FFFFFF" stroke-width="10"></path>
+        <!-- Street Labels -->
+        <text x="150" y="116" fill="#6B6D7C" font-size="9" font-family="Inter, sans-serif" font-weight="600">LINDEN AVE</text>
+        <text x="150" y="222" fill="#6B6D7C" font-size="9" font-family="Inter, sans-serif" font-weight="600">CEDAR LANE</text>
+        <text x="48" y="82" fill="#003824" font-size="9" font-family="Inter, sans-serif" font-weight="600">ALDER PARK</text>
+        <!-- Translucent Periwinkle Geofence Radius Circle -->
+        <circle id="map-geofence" cx="192" cy="178" r="64" fill="#8E97FD" fill-opacity="0.20" stroke="#8E97FD" stroke-width="2" stroke-dasharray="5 4"></circle>
+        <!-- Return Path Dotted Line -->
+        <path d="M84 268 Q138 232 192 178" fill="none" stroke="#8E97FD" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"></path>
+        <!-- Periwinkle Location Pin -->
+        <g id="map-pin" transform="translate(192, 178)">
+          <circle cx="0" cy="0" r="16" fill="#8E97FD" fill-opacity="0.28"></circle>
+          <path d="M0 -24 C-9 -24 -16 -17 -16 -8 C-16 4 0 18 0 18 C0 18 16 4 16 -8 C16 -17 9 -24 0 -24 Z" fill="#8E97FD" stroke="#FFFFFF" stroke-width="2.5"></path>
+          <circle cx="0" cy="-9" r="5" fill="#192185"></circle>
+        </g>
+        <!-- User Current Position Dot -->
+        <circle cx="84" cy="268" r="7" fill="#6CB28E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+      </svg>
+
+      <!-- Top Search Bar with Go Button -->
+      <div class="absolute top-4 left-4 right-4 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm rounded-full bg-surface border border-border-subtle px-3 py-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-on-surface-muted text-headline-md pl-1" aria-hidden="true">search</span>
+          <input type="text" value="Home · 35 m zone" aria-label="Search saved places or things" class="flex-1 border-0 bg-transparent p-1 font-body text-body-md text-on-surface focus:ring-0">
+          <button type="button" class="rounded-full bg-periwinkle text-on-periwinkle px-4 py-1.5 font-label text-label-md">
+            <span data-design-text-token="label-md">Go</span>
+          </button>
+        </div>
+
+        <!-- Item Switcher Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+          <button type="button" onclick="selectPin(this, 192, 178, &#39;House Keys · Home Bowl&#39;)" class="pin-chip shrink-0 rounded-full bg-periwinkle text-on-periwinkle px-3.5 py-1.5 font-label text-label-md">House Keys</button>
+          <button type="button" onclick="selectPin(this, 286, 158, &#39;Work Badge · Desk Tray&#39;)" class="pin-chip shrink-0 rounded-full bg-surface border border-border-subtle text-on-surface px-3.5 py-1.5 font-label text-label-md">Work Badge</button>
+          <button type="button" onclick="selectPin(this, 112, 248, &#39;Sony WH-1000XM5 · ~2 m&#39;)" class="pin-chip shrink-0 rounded-full bg-surface border border-border-subtle text-on-surface px-3.5 py-1.5 font-label text-label-md">Sony XM5</button>
+        </div>
+      </div>
+
+      <!-- Show me the way back floating button -->
+      <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-gutter-sm">
+        <span id="map-pin-label" class="rounded-full bg-surface border border-border-subtle px-3.5 py-2 font-label text-label-md text-on-surface">House Keys · Home Bowl</span>
+        <button type="button" onclick="this.querySelector(&#39;span:last-child&#39;).textContent = &#39;140 m · 2 min walk&#39;" class="inline-flex items-center gap-1.5 rounded-full bg-periwinkle text-on-periwinkle px-4 py-2 font-label text-label-md shadow-sm">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">directions_walk</span>
+          <span data-design-text-token="label-md">Show me the way back</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Devices & Gadgets Section -->
+    <main class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-md text-slate-ink" data-design-text-token="headline-md">Devices &amp; Gadgets</h1>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="rounded-full bg-sage-container text-on-sage-container px-3 py-1 font-label text-label-sm">Bluetooth Active</span>
+          <button type="button" onclick="toggleDevicesPanel(this)" aria-expanded="true" aria-label="Minimize devices and gadgets" class="w-8 h-8 rounded-full bg-surface border border-border-subtle text-on-surface hover:bg-surface-tinted inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="devices-list" class="flex flex-col gap-gutter-md">
+        <!-- High-Proximity "Found it?" Confirmation Card -->
+        <article id="found-it-card" class="rounded-card bg-sage-container border border-border-subtle p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-sage-mint text-on-sage-mint inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bluetooth_searching</span>
+            </span>
+            <div>
+              <p class="font-headline text-headline-sm text-on-sage-container" data-design-text-token="headline-sm">Found it?</p>
+              <p class="font-body text-body-sm text-on-sage-container">Sony WH-1000XM5 is very close (~2 m)</p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;found-it-card&#39;).hidden = true" class="rounded-full bg-sage-mint text-on-sage-mint px-4 py-2 font-label text-label-md shrink-0">
+            Confirm
+          </button>
+        </article>
+
+        <!-- Account Phone Card (no Find button) -->
+        <article class="rounded-card bg-surface border border-border-subtle p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-periwinkle-container text-on-periwinkle-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smartphone</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-sm text-slate-ink" data-design-text-token="headline-sm">Clara&#39;s Pixel 9</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Account phone · This device</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-sage-container text-on-sage-container px-3 py-1 font-label text-label-md tabular-nums">~0 m</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="ringDevice(this)" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-periwinkle text-on-periwinkle px-4 py-2 font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">volume_up</span>
+              <span>Play Sound</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface border border-border-subtle text-on-surface px-4 py-2 font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">near_me</span>
+              <span>Get Directions</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Bluetooth Headphones Card -->
+        <article class="rounded-card bg-surface border border-border-subtle p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-apricot-container text-on-apricot-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">headphones</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-sm text-slate-ink" data-design-text-token="headline-sm">Sony WH-1000XM5</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Bluetooth · 84% battery</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-apricot-container text-on-apricot-container px-3 py-1 font-label text-label-md tabular-nums">~2 m</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="ringDevice(this)" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-periwinkle text-on-periwinkle px-4 py-2 font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">volume_up</span>
+              <span>Play Sound</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface border border-border-subtle text-on-surface px-4 py-2 font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">near_me</span>
+              <span>Get Directions</span>
+            </button>
+          </div>
+          <button type="button" onclick="findGadget(this, 112, 248, &#39;Sony WH-1000XM5 · ~2 m&#39;)" class="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-periwinkle-container text-on-periwinkle-container px-4 py-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">radar</span>
+            <span>Find</span>
+          </button>
+        </article>
+
+        <!-- Bluetooth Speaker Card -->
+        <article class="rounded-card bg-surface border border-border-subtle p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-surface-tinted text-on-surface inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">speaker</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-sm text-slate-ink" data-design-text-token="headline-sm">JBL Flip 6</h2>
+                <p class="font-body text-body-sm text-on-surface-muted text-balance" data-design-text-token="body-sm">Living room · 14m ago</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-surface-tinted text-on-surface px-3 py-1 font-label text-label-md tabular-nums">~11 m</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="ringDevice(this)" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-periwinkle text-on-periwinkle px-4 py-2 font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">volume_up</span>
+              <span>Play Sound</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface border border-border-subtle text-on-surface px-4 py-2 font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">near_me</span>
+              <span>Get Directions</span>
+            </button>
+          </div>
+          <button type="button" onclick="findGadget(this, 240, 210, &#39;JBL Flip 6 · ~11 m&#39;)" class="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-periwinkle-container text-on-periwinkle-container px-4 py-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">radar</span>
+            <span>Find</span>
+          </button>
+        </article>
+      </div>
+    </main>
+
+    <!-- Persistent 5-Tab Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface border-t border-border-subtle px-2 py-2 z-40">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../today/Today.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+            <span class="px-3.5 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+          </a>
+        </li>
+        <li>
+          <a href="../map/Map.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-on-periwinkle-container">
+            <span class="px-3.5 py-1 rounded-full bg-periwinkle-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">map</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+          </a>
+        </li>
+        <li>
+          <a href="../journal/Journal.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+            <span class="px-3.5 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Journal</span>
+          </a>
+        </li>
+        <li>
+          <a href="../chat/Chat.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+            <span class="px-3.5 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat_bubble_outline</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Chat</span>
+          </a>
+        </li>
+        <li>
+          <a href="../elite/Elite.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+            <span class="px-3.5 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Elite</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    function selectPin(btn, x, y, label) {
+      document.querySelectorAll('.pin-chip').forEach(c => {
+        c.className = 'pin-chip shrink-0 rounded-full bg-surface border border-border-subtle text-on-surface px-3.5 py-1.5 font-label text-label-md';
+      });
+      btn.className = 'pin-chip shrink-0 rounded-full bg-periwinkle text-on-periwinkle px-3.5 py-1.5 font-label text-label-md';
+      document.getElementById('map-pin').setAttribute('transform', `translate(${x}, ${y})`);
+      const geofence = document.getElementById('map-geofence');
+      geofence.setAttribute('cx', x);
+      geofence.setAttribute('cy', y);
+      document.getElementById('map-pin-label').textContent = label;
+    }
+
+    function ringDevice(btn) {
+      const span = btn.querySelector('span:last-child');
+      span.textContent = span.textContent === 'Play Sound' ? 'Ringing...' : 'Play Sound';
+    }
+
+    function toggleDevicesPanel(btn) {
+      const list = document.getElementById('devices-list');
+      const mapSection = document.getElementById('map-section');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isMinimizing = !list.hidden;
+      list.hidden = isMinimizing;
+      btn.setAttribute('aria-expanded', String(!isMinimizing));
+      btn.setAttribute('aria-label', isMinimizing ? 'Expand devices and gadgets' : 'Minimize devices and gadgets');
+      icon.textContent = isMinimizing ? 'keyboard_arrow_up' : 'keyboard_arrow_down';
+      if (isMinimizing) {
+        mapSection.classList.remove('h-96');
+        mapSection.classList.add('h-[580px]');
+      } else {
+        mapSection.classList.remove('h-[580px]');
+        mapSection.classList.add('h-96');
+      }
+    }
+
+    function findGadget(btn, x, y, label) {
+      document.getElementById('map-pin').setAttribute('transform', `translate(${x}, ${y})`);
+      const geofence = document.getElementById('map-geofence');
+      geofence.setAttribute('cx', x);
+      geofence.setAttribute('cy', y);
+      document.getElementById('map-pin-label').textContent = label;
+      const span = btn.querySelector('span:last-child');
+      span.textContent = span.textContent === 'Find' ? 'Locating...' : 'Find';
+    }
+  </script>
+
+
+</body></html>

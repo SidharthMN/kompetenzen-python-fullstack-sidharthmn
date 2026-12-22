@@ -1,0 +1,340 @@
+{
+    "tokens":  {
+                   "surface":  {
+                                   "dark":  {
+                                                "surface":  "#292929",
+                                                "outline":  "#303030",
+                                                "foreground":  "#F4E9D8",
+                                                "onSurface":  "#A7A7A7",
+                                                "background":  "#151515"
+                                            },
+                                   "light":  {
+                                                 "background":  "#151515",
+                                                 "outline":  "#303030",
+                                                 "surface":  "#292929",
+                                                 "foreground":  "#F4E9D8",
+                                                 "onSurface":  "#A7A7A7"
+                                             }
+                               },
+                   "type":  [
+                                {
+                                    "id":  "body-md",
+                                    "size":  "14px",
+                                    "family":  "Space Grotesk",
+                                    "letterSpacing":  "0px",
+                                    "name":  "Body MD",
+                                    "lineHeight":  "22px",
+                                    "weight":  400
+                                },
+                                {
+                                    "name":  "Body SM",
+                                    "id":  "body-sm",
+                                    "lineHeight":  "20px",
+                                    "size":  "13px",
+                                    "family":  "Space Grotesk",
+                                    "letterSpacing":  "0px",
+                                    "weight":  400
+                                },
+                                {
+                                    "lineHeight":  "48px",
+                                    "size":  "40px",
+                                    "weight":  700,
+                                    "name":  "Display LG",
+                                    "family":  "Orbitron",
+                                    "id":  "display-lg",
+                                    "letterSpacing":  "1.5px"
+                                },
+                                {
+                                    "lineHeight":  "32px",
+                                    "name":  "Headline LG",
+                                    "family":  "Orbitron",
+                                    "size":  "24px",
+                                    "letterSpacing":  "0.75px",
+                                    "id":  "headline-lg",
+                                    "weight":  600
+                                },
+                                {
+                                    "letterSpacing":  "0px",
+                                    "size":  "20px",
+                                    "weight":  600,
+                                    "name":  "Headline MD",
+                                    "lineHeight":  "28px",
+                                    "id":  "headline-md",
+                                    "family":  "Space Grotesk"
+                                },
+                                {
+                                    "letterSpacing":  "0.5px",
+                                    "lineHeight":  "18px",
+                                    "id":  "label-lg",
+                                    "family":  "IBM Plex Mono",
+                                    "size":  "13px",
+                                    "name":  "Label LG",
+                                    "weight":  600
+                                },
+                                {
+                                    "id":  "label-sm",
+                                    "family":  "IBM Plex Mono",
+                                    "letterSpacing":  "0.8px",
+                                    "size":  "11px",
+                                    "weight":  500,
+                                    "name":  "Label SM",
+                                    "lineHeight":  "16px"
+                                },
+                                {
+                                    "family":  "Space Grotesk",
+                                    "lineHeight":  "24px",
+                                    "name":  "Title MD",
+                                    "size":  "16px",
+                                    "weight":  600,
+                                    "letterSpacing":  "0px",
+                                    "id":  "title-md"
+                                }
+                            ],
+                   "radius":  [
+                                  {
+                                      "value":  "8px",
+                                      "name":  "DEFAULT",
+                                      "id":  "DEFAULT"
+                                  },
+                                  {
+                                      "value":  "9999px",
+                                      "id":  "full",
+                                      "name":  "full"
+                                  },
+                                  {
+                                      "value":  "16px",
+                                      "name":  "lg",
+                                      "id":  "lg"
+                                  },
+                                  {
+                                      "value":  "12px",
+                                      "id":  "md",
+                                      "name":  "md"
+                                  },
+                                  {
+                                      "name":  "sm",
+                                      "id":  "sm",
+                                      "value":  "6px"
+                                  },
+                                  {
+                                      "value":  "24px",
+                                      "name":  "xl",
+                                      "id":  "xl"
+                                  }
+                              ],
+                   "colors":  [
+                                  {
+                                      "role":  "error",
+                                      "value":  "#FF5451",
+                                      "foreground":  "#151515",
+                                      "id":  "error",
+                                      "name":  "Error"
+                                  },
+                                  {
+                                      "role":  "outline",
+                                      "value":  "#474746",
+                                      "id":  "outline",
+                                      "name":  "Outline"
+                                  },
+                                  {
+                                      "value":  "#303030",
+                                      "id":  "outline-variant",
+                                      "role":  "outline-variant",
+                                      "name":  "Outline Variant"
+                                  },
+                                  {
+                                      "foreground":  "#151515",
+                                      "name":  "Primary",
+                                      "id":  "primary",
+                                      "value":  "#FF6B00",
+                                      "role":  "primary"
+                                  },
+                                  {
+                                      "id":  "primary-bright",
+                                      "value":  "#FF8C00",
+                                      "name":  "Primary Bright",
+                                      "role":  "primary-bright"
+                                  },
+                                  {
+                                      "foreground":  "#FFDBCC",
+                                      "name":  "Primary Container",
+                                      "id":  "primary-container",
+                                      "role":  "primary-container",
+                                      "value":  "#561F00"
+                                  },
+                                  {
+                                      "value":  "#C44B00",
+                                      "role":  "primary-deep",
+                                      "name":  "Primary Deep",
+                                      "id":  "primary-deep"
+                                  },
+                                  {
+                                      "id":  "secondary",
+                                      "role":  "secondary",
+                                      "name":  "Secondary",
+                                      "value":  "#C6A56B",
+                                      "foreground":  "#151515"
+                                  },
+                                  {
+                                      "name":  "Success",
+                                      "id":  "success",
+                                      "value":  "#4ADE80",
+                                      "foreground":  "#151515",
+                                      "role":  "success"
+                                  },
+                                  {
+                                      "name":  "Surface",
+                                      "value":  "#151515",
+                                      "foreground":  "#F4E9D8",
+                                      "role":  "surface",
+                                      "id":  "surface"
+                                  },
+                                  {
+                                      "name":  "Surface Container",
+                                      "role":  "surface-container",
+                                      "id":  "surface-container",
+                                      "value":  "#292929"
+                                  },
+                                  {
+                                      "name":  "Surface Container High",
+                                      "role":  "surface-container-high",
+                                      "value":  "#303030",
+                                      "id":  "surface-container-high"
+                                  },
+                                  {
+                                      "role":  "surface-container-low",
+                                      "value":  "#202020",
+                                      "name":  "Surface Container Low",
+                                      "id":  "surface-container-low"
+                                  },
+                                  {
+                                      "id":  "warning",
+                                      "name":  "Warning",
+                                      "value":  "#FF8C00",
+                                      "foreground":  "#151515",
+                                      "role":  "warning"
+                                  }
+                              ],
+                   "spacing":  [
+                                   {
+                                       "name":  "gutter-lg",
+                                       "value":  "24px",
+                                       "id":  "gutter-lg"
+                                   },
+                                   {
+                                       "id":  "gutter-md",
+                                       "name":  "gutter-md",
+                                       "value":  "16px"
+                                   },
+                                   {
+                                       "name":  "gutter-sm",
+                                       "value":  "8px",
+                                       "id":  "gutter-sm"
+                                   },
+                                   {
+                                       "id":  "gutter-xl",
+                                       "value":  "32px",
+                                       "name":  "gutter-xl"
+                                   },
+                                   {
+                                       "name":  "gutter-xs",
+                                       "value":  "4px",
+                                       "id":  "gutter-xs"
+                                   },
+                                   {
+                                       "id":  "page-margin",
+                                       "value":  "24px",
+                                       "name":  "page-margin"
+                                   },
+                                   {
+                                       "value":  "32px",
+                                       "id":  "section",
+                                       "name":  "section"
+                                   }
+                               ]
+               },
+    "source":  "harness",
+    "isGeneratingComponents":  false,
+    "identity":  {
+                     "voice":  "Copy blends crisp bureaucratic timekeeping terminology (\"Sacred Timeline\", \"Next Appointment\", \"Your timeline is clear\") with direct, helpful action labels (\"Add Event\", \"Save Event\", \"Mark Completed\"). Dates and countdowns always use tabular monospace numerals (`HH : MM : SS`).",
+                     "description":  "TVA Chrono-Terminal is a personal timeline and event management system styled as a retro-industrial Time Variance Authority console. Built for focused daily planning, it balances warm CRT-amber glow, deep charcoal surfaces, and crisp tabular telemetry so upcoming appointments, monthly calendars, and live countdowns read at a glance without generic SaaS clutter.",
+                     "name":  "TVA Chrono-Terminal",
+                     "statement":  "Retro-industrial dark-mode design system inspired by the Time Variance Authority, pairing CRT-amber and warm cream typography with a custom animated orange clock mascot."
+                 },
+    "version":  1,
+    "components":  [
+                       {
+                           "category":  "Actions",
+                           "variants":  [
+                                            {
+                                                "name":  "Primary",
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: button-primary --\u003e\n      \u003cbutton\n        data-component-id=\"button-primary\"\n        data-component-type=\"button\"\n        data-component-variant=\"primary\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider shadow-[0_0_20px_rgba(255,107,0,0.28)] hover:bg-primary-bright active:bg-primary-deep transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright disabled:opacity-40 disabled:cursor-not-allowed\"\n      \u003e\n        \u003cspan data-design-text-token=\"label-lg\"\u003eSave Event\u003c/span\u003e\n      \u003c/button\u003e\n\n      \u003c!-- COMPONENT: button-secondary --\u003e\n      \u003cbutton\n        data-component-id=\"button-secondary\"\n        data-component-type=\"button\"\n        data-component-variant=\"secondary\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg uppercase tracking-wider hover:border-primary hover:text-primary-bright transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary\"\n      \u003e\n        \u003cspan data-design-text-token=\"label-lg\"\u003eCancel\u003c/span\u003e\n      \u003c/button\u003e\n\n      \u003c!-- COMPONENT: button-destructive --\u003e\n      \u003cbutton\n        data-component-id=\"button-destructive\"\n        data-component-type=\"button\"\n        data-component-variant=\"destructive\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-error text-on-error font-label text-label-lg uppercase tracking-wider hover:opacity-90 transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error\"\n      \u003e\n        \u003cspan data-design-text-token=\"label-lg\"\u003ePrune Event\u003c/span\u003e\n      \u003c/button\u003e\n    \u003c/div\u003e"
+                                            },
+                                            {
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: button-icon --\u003e\n      \u003cbutton\n        data-component-id=\"button-icon\"\n        data-component-type=\"button\"\n        data-component-variant=\"icon\"\n        type=\"button\"\n        aria-label=\"Close dialog\"\n        class=\"inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-primary-bright hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary\"\n      \u003e\n        \u003cspan class=\"material-symbols-outlined text-[20px]\" aria-hidden=\"true\"\u003eclose\u003c/span\u003e\n      \u003c/button\u003e\n    \u003c/div\u003e",
+                                                "name":  "Icon"
+                                            },
+                                            {
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: button-with-icon --\u003e\n      \u003cbutton\n        data-component-id=\"button-with-icon\"\n        data-component-type=\"button\"\n        data-component-variant=\"with-icon\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider shadow-[0_0_24px_rgba(255,107,0,0.32)] hover:bg-primary-bright active:bg-primary-deep transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright\"\n      \u003e\n        \u003cspan class=\"material-symbols-outlined text-[20px]\" aria-hidden=\"true\"\u003eadd\u003c/span\u003e\n        \u003cspan data-design-text-token=\"label-lg\"\u003eAdd Event\u003c/span\u003e\n      \u003c/button\u003e\n    \u003c/div\u003e",
+                                                "name":  "With Icon"
+                                            }
+                                        ],
+                           "id":  "button",
+                           "name":  "Button",
+                           "filePath":  "components/button.html"
+                       },
+                       {
+                           "filePath":  "components/card.html",
+                           "variants":  [
+                                            {
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: card-elevated --\u003e\n      \u003carticle\n        data-component-id=\"card-elevated\"\n        data-component-type=\"card\"\n        data-component-variant=\"elevated\"\n        class=\"w-full max-w-sm rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm\"\n      \u003e\n        \u003cheader class=\"flex items-center justify-between gap-gutter-sm\"\u003e\n          \u003ch3 data-design-text-token=\"label-sm\" class=\"font-label text-label-sm uppercase text-on-surface-variant\"\u003eUpcoming Events\u003c/h3\u003e\n          \u003cspan class=\"material-symbols-outlined text-primary text-[20px]\" aria-hidden=\"true\"\u003eschedule\u003c/span\u003e\n        \u003c/header\u003e\n        \u003cdiv\u003e\n          \u003cp data-design-text-token=\"headline-lg\" class=\"font-headline text-headline-lg text-on-surface tabular-nums\"\u003e08\u003c/p\u003e\n          \u003cp data-design-text-token=\"body-sm\" class=\"font-body text-body-sm text-secondary\"\u003eActive on Sacred Timeline\u003c/p\u003e\n        \u003c/div\u003e\n      \u003c/article\u003e\n    \u003c/div\u003e",
+                                                "name":  "Elevated"
+                                            },
+                                            {
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: card-action --\u003e\n      \u003carticle\n        data-component-id=\"card-action\"\n        data-component-type=\"card\"\n        data-component-variant=\"action\"\n        class=\"w-full max-w-md rounded-md bg-surface-container border border-outline-variant hover:border-primary p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change\"\n      \u003e\n        \u003cheader class=\"flex items-start justify-between gap-gutter-md\"\u003e\n          \u003cdiv class=\"flex flex-col gap-gutter-xs\"\u003e\n            \u003cspan data-design-text-token=\"label-sm\" class=\"font-label text-label-sm uppercase text-primary\"\u003eMeetings · High Priority\u003c/span\u003e\n            \u003ch3 data-design-text-token=\"title-md\" class=\"font-title text-title-md text-on-surface\"\u003eTemporal Alignment Sync\u003c/h3\u003e\n          \u003c/div\u003e\n          \u003cspan data-design-text-token=\"label-sm\" class=\"font-label text-label-sm text-secondary tabular-nums\"\u003e14:30\u003c/span\u003e\n        \u003c/header\u003e\n        \u003cdiv\u003e\n          \u003cp data-design-text-token=\"body-sm\" class=\"font-body text-body-sm text-on-surface-variant\"\u003eReview branch variance reports and finalize Q4 milestone schedule.\u003c/p\u003e\n        \u003c/div\u003e\n        \u003cfooter class=\"flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant\"\u003e\n          \u003cspan data-design-text-token=\"label-sm\" class=\"font-label text-label-sm text-primary-bright tabular-nums\"\u003eIn 02h 14m\u003c/span\u003e\n          \u003cdiv class=\"flex items-center gap-gutter-xs\"\u003e\n            \u003cbutton type=\"button\" class=\"px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary font-label text-label-sm\"\u003e\n              \u003cspan data-design-text-token=\"label-sm\"\u003eComplete\u003c/span\u003e\n            \u003c/button\u003e\n            \u003cbutton type=\"button\" class=\"px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm\"\u003e\n              \u003cspan data-design-text-token=\"label-sm\"\u003eEdit\u003c/span\u003e\n            \u003c/button\u003e\n          \u003c/div\u003e\n        \u003c/footer\u003e\n      \u003c/article\u003e\n    \u003c/div\u003e",
+                                                "name":  "Action"
+                                            },
+                                            {
+                                                "name":  "Interactive",
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: card-interactive-2 --\u003e\n      \u003cdiv\n        role=\"button\"\n        tabindex=\"0\"\n        data-component-id=\"card-interactive-2\"\n        data-component-type=\"card\"\n        data-component-variant=\"interactive\"\n        class=\"w-full max-w-sm rounded-md bg-surface-container-low border border-primary-deep hover:border-primary p-gutter-lg flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change\"\n      \u003e\n        \u003cheader\u003e\n          \u003ch3 data-design-text-token=\"title-md\" class=\"font-title text-title-md text-on-surface\"\u003eInspect Next Appointment\u003c/h3\u003e\n          \u003cp data-design-text-token=\"body-sm\" class=\"font-body text-body-sm text-on-surface-variant\"\u003eClick to view full briefing\u003c/p\u003e\n        \u003c/header\u003e\n        \u003cdiv\u003e\n          \u003cp data-design-text-token=\"body-md\" class=\"font-body text-body-md text-secondary\"\u003eOpens objective, location, and edit controls.\u003c/p\u003e\n        \u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e"
+                                            }
+                                        ],
+                           "id":  "card",
+                           "name":  "Card",
+                           "category":  "Containment"
+                       },
+                       {
+                           "category":  "Forms",
+                           "variants":  [
+                                            {
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: input-field-text --\u003e\n      \u003clabel data-component-id=\"input-field-text\" data-component-type=\"input-field\" data-component-variant=\"text\" class=\"flex flex-col gap-gutter-xs w-full max-w-sm\"\u003e\n        \u003cspan data-design-text-token=\"label-sm\" class=\"font-label text-label-sm uppercase text-secondary\"\u003eEvent Title\u003c/span\u003e\n        \u003cinput type=\"text\" placeholder=\"e.g. Timeline Variance Review\" aria-describedby=\"input-field-text-1-hint\" class=\"w-full rounded bg-surface-container-low border border-outline text-on-surface placeholder-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none\"\u003e\n        \u003cspan id=\"input-field-text-1-hint\" data-design-text-token=\"body-sm\" class=\"font-body text-body-sm text-on-surface-variant\"\u003eRequired field for scheduling\u003c/span\u003e\n      \u003c/label\u003e\n    \u003c/div\u003e",
+                                                "name":  "Text"
+                                            },
+                                            {
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: input-field-icon --\u003e\n      \u003clabel data-component-id=\"input-field-icon\" data-component-type=\"input-field\" data-component-variant=\"with-icon\" class=\"flex flex-col gap-gutter-xs w-full max-w-sm\"\u003e\n        \u003cspan data-design-text-token=\"label-sm\" class=\"font-label text-label-sm uppercase text-secondary\"\u003eSearch Timeline\u003c/span\u003e\n        \u003cdiv class=\"relative flex items-center\"\u003e\n          \u003cspan class=\"material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]\" aria-hidden=\"true\"\u003esearch\u003c/span\u003e\n          \u003cinput type=\"search\" placeholder=\"Search events or objectives...\" class=\"w-full rounded bg-surface-container-low border border-outline text-on-surface placeholder-on-surface-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none\"\u003e\n        \u003c/div\u003e\n      \u003c/label\u003e\n    \u003c/div\u003e",
+                                                "name":  "With Icon"
+                                            }
+                                        ],
+                           "name":  "Input Field",
+                           "filePath":  "components/input-field.html",
+                           "id":  "input-field"
+                       },
+                       {
+                           "name":  "Modal",
+                           "filePath":  "components/modal.html",
+                           "variants":  [
+                                            {
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: modal-standard --\u003e\n      \u003cdialog\n        data-component-id=\"modal-standard\"\n        data-component-type=\"modal\"\n        data-component-variant=\"standard\"\n        aria-labelledby=\"modal-standard-01-title\"\n        aria-describedby=\"modal-standard-01-desc\"\n        class=\"rounded-lg bg-surface-container-low border border-primary-deep text-on-surface p-gutter-lg max-w-lg w-full shadow-[0_0_40px_rgba(0,0,0,0.65)] backdrop:bg-surface/80\"\n      \u003e\n        \u003cheader class=\"flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant\"\u003e\n          \u003cdiv\u003e\n            \u003ch2 id=\"modal-standard-01-title\" data-design-text-token=\"headline-md\" class=\"font-title text-headline-md text-on-surface\"\u003eLog Timeline Event\u003c/h2\u003e\n            \u003cp id=\"modal-standard-01-desc\" data-design-text-token=\"body-sm\" class=\"font-body text-body-sm text-on-surface-variant\"\u003eConfigure schedule, priority, and TVA reminder alert.\u003c/p\u003e\n          \u003c/div\u003e\n          \u003cbutton type=\"button\" aria-label=\"Close dialog\" class=\"w-9 h-9 inline-flex items-center justify-center rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright\"\u003e\n            \u003cspan class=\"material-symbols-outlined text-[18px]\" aria-hidden=\"true\"\u003eclose\u003c/span\u003e\n          \u003c/button\u003e\n        \u003c/header\u003e\n        \u003cdiv id=\"modal-standard-01-body\" class=\"py-gutter-md\"\u003e\n          \u003cp data-design-text-token=\"body-md\" class=\"font-body text-body-md text-on-surface\"\u003eEvent form fields appear here.\u003c/p\u003e\n        \u003c/div\u003e\n        \u003cfooter class=\"flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant\"\u003e\n          \u003cbutton type=\"button\" class=\"px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg\"\u003e\n            \u003cspan data-design-text-token=\"label-lg\"\u003eCancel\u003c/span\u003e\n          \u003c/button\u003e\n          \u003cbutton type=\"button\" class=\"px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg\"\u003e\n            \u003cspan data-design-text-token=\"label-lg\"\u003eSave Event\u003c/span\u003e\n          \u003c/button\u003e\n        \u003c/footer\u003e\n      \u003c/dialog\u003e\n    \u003c/div\u003e",
+                                                "name":  "Standard"
+                                            },
+                                            {
+                                                "html":  "\u003cdiv class=\"flex flex-wrap items-center gap-gutter-md\"\u003e\n      \u003c!-- COMPONENT: modal-alert --\u003e\n      \u003cdialog\n        role=\"alertdialog\"\n        data-component-id=\"modal-alert\"\n        data-component-type=\"modal\"\n        data-component-variant=\"alert\"\n        aria-labelledby=\"modal-alert-01-title\"\n        aria-describedby=\"modal-alert-01-body\"\n        class=\"rounded-lg bg-surface-container-low border border-error text-on-surface p-gutter-lg max-w-md w-full backdrop:bg-surface/80\"\n      \u003e\n        \u003cheader class=\"pb-gutter-sm\"\u003e\n          \u003ch2 id=\"modal-alert-01-title\" data-design-text-token=\"headline-md\" class=\"font-title text-headline-md text-on-surface\"\u003eDelete Timeline Event?\u003c/h2\u003e\n        \u003c/header\u003e\n        \u003cdiv id=\"modal-alert-01-body\" class=\"pb-gutter-md\"\u003e\n          \u003cp data-design-text-token=\"body-md\" class=\"font-body text-body-md text-on-surface-variant\"\u003eThis event will be permanently removed from your local timeline.\u003c/p\u003e\n        \u003c/div\u003e\n        \u003cfooter class=\"flex items-center justify-end gap-gutter-sm\"\u003e\n          \u003cbutton type=\"button\" class=\"px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg\"\u003e\n            \u003cspan data-design-text-token=\"label-lg\"\u003eCancel\u003c/span\u003e\n          \u003c/button\u003e\n          \u003cbutton type=\"button\" class=\"px-gutter-md py-gutter-sm rounded bg-error text-on-error font-label text-label-lg\"\u003e\n            \u003cspan data-design-text-token=\"label-lg\"\u003eDelete\u003c/span\u003e\n          \u003c/button\u003e\n        \u003c/footer\u003e\n      \u003c/dialog\u003e\n    \u003c/div\u003e",
+                                                "name":  "Alert"
+                                            }
+                                        ],
+                           "id":  "modal",
+                           "category":  "Containment"
+                       }
+                   ],
+    "designMd":  "---\nname: \"TVA Chrono-Terminal\"\ndescription: \"Retro-industrial dark-mode design system inspired by the Time Variance Authority, pairing CRT-amber and warm cream typography with a custom animated orange clock mascot.\"\n---\n\n## Overview\n\nTVA Chrono-Terminal is a personal timeline and event management system styled as a retro-industrial Time Variance Authority console. Built for focused daily planning, it balances warm CRT-amber glow, deep charcoal surfaces, and crisp tabular telemetry so upcoming appointments, monthly calendars, and live countdowns read at a glance without generic SaaS clutter.\n\n## Colors\n\nThe palette is anchored in deep industrial charcoals and warm TVA orange accents, paired with vintage cream ink for effortless readability on dark surfaces.\n\n- **Primary Orange (`#FF6B00`):** Signature TVA amber used for the clock avatar, active timeline markers, and primary calls to action.\n- **Bright Orange (`#FF8C00`):** Hover highlights, glowing borders, and active countdown emphasis.\n- **Deep Burnt Orange (`#C44B00`):** Pressed states, subtle tinted borders, and secondary warmth.\n- **Cream (`#F4E9D8`) \u0026 Secondary Text (`#A7A7A7`):** High-contrast warm paper ink for primary headings and muted neutral grey for metadata.\n- **Muted Gold (`#C6A56B`):** Brass-instrument accent for TVA classification tags, timestamps, and secondary badges.\n\n```yaml\ncolors:\n  primary: \"#FF6B00\"\n  on-primary: \"#151515\"\n  primary-bright: \"#FF8C00\"\n  primary-deep: \"#C44B00\"\n  primary-container: \"#561F00\"\n  on-primary-container: \"#FFDBCC\"\n  secondary: \"#C6A56B\"\n  on-secondary: \"#151515\"\n  surface: \"#151515\"\n  on-surface: \"#F4E9D8\"\n  surface-container-low: \"#202020\"\n  surface-container: \"#292929\"\n  surface-container-high: \"#303030\"\n  on-surface-variant: \"#A7A7A7\"\n  outline: \"#474746\"\n  outline-variant: \"#303030\"\n  error: \"#FF5451\"\n  on-error: \"#151515\"\n  success: \"#4ADE80\"\n  on-success: \"#151515\"\n  warning: \"#FF8C00\"\n  on-warning: \"#151515\"\n```\n\n## Typography\n\nThree Google Fonts establish the retro-industrial hierarchy: **Orbitron** for futuristic terminal headings and digital countdown readouts, **Space Grotesk** for clean UI labels and event descriptions, and **IBM Plex Mono** for TVA timestamps, priority codes, and tabular telemetry.\n\n```yaml\ntypography:\n  display-lg:\n    fontFamily: \"Orbitron\"\n    fontSize: 40px\n    fontWeight: 700\n    lineHeight: 48px\n    letterSpacing: 1.5px\n  display-lg-mobile:\n    fontFamily: \"Orbitron\"\n    fontSize: 28px\n    fontWeight: 700\n    lineHeight: 34px\n    letterSpacing: 1px\n  headline-lg:\n    fontFamily: \"Orbitron\"\n    fontSize: 24px\n    fontWeight: 600\n    lineHeight: 32px\n    letterSpacing: 0.75px\n  headline-md:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 20px\n    fontWeight: 600\n    lineHeight: 28px\n    letterSpacing: 0px\n  title-md:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 16px\n    fontWeight: 600\n    lineHeight: 24px\n    letterSpacing: 0px\n  body-md:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 22px\n    letterSpacing: 0px\n  body-sm:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 13px\n    fontWeight: 400\n    lineHeight: 20px\n    letterSpacing: 0px\n  label-lg:\n    fontFamily: \"IBM Plex Mono\"\n    fontSize: 13px\n    fontWeight: 600\n    lineHeight: 18px\n    letterSpacing: 0.5px\n  label-sm:\n    fontFamily: \"IBM Plex Mono\"\n    fontSize: 11px\n    fontWeight: 500\n    lineHeight: 16px\n    letterSpacing: 0.8px\n```\n\n## Layout \u0026 Spacing\n\nA desktop-first 12-column dashboard grid (`max-width: 1440px`) pairs a collapsible left TVA navigation rail (`240px`) with a central workspace. The main hero row places the Monthly Calendar (`7` columns) beside the Animated Clock Avatar \u0026 Live Countdown console (`5` columns), followed by Today\u0027s Schedule, Upcoming Events, and Dashboard Statistics below. On tablet and mobile, the sidebar collapses into a slide-out drawer and grids stack into a single vertical column.\n\n```yaml\nspacing:\n  gutter-xs: 4px\n  gutter-sm: 8px\n  gutter-md: 16px\n  gutter-lg: 24px\n  gutter-xl: 32px\n  section: 32px\n  page-margin: 24px\n```\n\n## Elevation \u0026 Depth\n\nDepth is achieved through layered charcoal surfaces (`#151515` base -\u003e `#202020` panels -\u003e `#292929` event cards) paired with crisp `1px` borders and restrained amber outer glows (`0 0 24px rgba(255, 107, 0, 0.16)`) reserved for the clock avatar, active calendar day, and primary action button. Gradients are avoided in favor of solid industrial surfaces.\n\n## Shapes\n\nRounded rectangular hardware-inspired geometry keeps the console approachable while preserving structural precision: `16px` on primary dashboard panels, `12px` on event cards and modals, `8px` on buttons and form inputs, and `9999px` on status pills and the circular clock avatar.\n\n```yaml\nrounded:\n  sm: 6px\n  DEFAULT: 8px\n  md: 12px\n  lg: 16px\n  xl: 24px\n  full: 9999px\n```\n\n## Motion \u0026 Micro-interaction\n\nAnimations are lightweight and GPU-composited (`transform` and `opacity` only): the clock avatar floats gently, blinks periodically, and shifts its pupils subtly; its orange aura pulses softly; modals and drawers enter with a crisp `220ms` deceleration; and interactive cards lift slightly on hover. All motion respects `prefers-reduced-motion`.\n\n```yaml\nmotion:\n  state-change:\n    duration: 150ms\n    delay: 0ms\n    timingFunction: ease-out\n  surface-enter:\n    duration: 220ms\n    delay: 0ms\n    timingFunction: cubic-bezier(0.2, 0, 0, 1)\n  surface-exit:\n    duration: 150ms\n    delay: 0ms\n    timingFunction: cubic-bezier(0.3, 0, 1, 1)\n```\n\n## Voice \u0026 Content Strategy\n\nCopy blends crisp bureaucratic timekeeping terminology (\"Sacred Timeline\", \"Next Appointment\", \"Your timeline is clear\") with direct, helpful action labels (\"Add Event\", \"Save Event\", \"Mark Completed\"). Dates and countdowns always use tabular monospace numerals (`HH : MM : SS`).\n\n## Components\n\nComponent implementations live as individual HTML sticker sheet files in\n`components/`. Each file contains the canonical, styled HTML components with\n`\u003c!-- COMPONENT: name --\u003e` comment markers. Read each file before use.\n\n- **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`\n- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`\n- **Input Field** → `@components/input-field.html` — `input-field-text`, `input-field-icon`\n- **Modal** → `@components/modal.html` — `modal-standard`, `modal-alert`, `modal-drawer`\n"
+}

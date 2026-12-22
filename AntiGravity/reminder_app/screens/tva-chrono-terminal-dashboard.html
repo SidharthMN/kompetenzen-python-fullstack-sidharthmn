@@ -1,0 +1,1648 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVA Chrono-Terminal — Timeline &amp; Event Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c57aa47a9b70f22d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#151515',
+        'primary-bright': '#FF8C00',
+        'primary-deep': '#C44B00',
+        'primary-container': '#561F00',
+        'on-primary-container': '#FFDBCC',
+        'secondary': '#C6A56B',
+        'on-secondary': '#151515',
+        'surface': '#151515',
+        'on-surface': '#F4E9D8',
+        'surface-container-low': '#202020',
+        'surface-container': '#292929',
+        'surface-container-high': '#303030',
+        'on-surface-variant': '#A7A7A7',
+        'outline': '#474746',
+        'outline-variant': '#303030',
+        'error': '#FF5451',
+        'on-error': '#151515',
+        'success': '#4ADE80',
+        'on-success': '#151515',
+        'warning': '#FF8C00',
+        'on-warning': '#151515',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Orbitron"', 'sans-serif'],
+        'headline': ['"Orbitron"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Orbitron:wght@600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* TVA Clock Avatar & Micro-interaction Animations */
+    @keyframes tva-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes tva-glow-pulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+    @keyframes tva-blink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.08); }
+    }
+    @keyframes tva-pupil-look {
+      0%, 35%, 100% { transform: translate(0px, 0px); }
+      45%, 60% { transform: translate(2.5px, -1px); }
+      75%, 88% { transform: translate(-2.5px, 1px); }
+    }
+    @keyframes tva-toast-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tva-avatar-float {
+      animation: tva-float 4.2s ease-in-out infinite;
+    }
+    .tva-avatar-aura {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tva-glow-pulse 3.2s ease-in-out infinite;
+    }
+    .tva-eye-lid {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tva-blink 5.5s ease-in-out infinite;
+    }
+    .tva-pupil {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tva-pupil-look 7s ease-in-out infinite;
+    }
+    .tva-toast-enter {
+      animation: tva-toast-in 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tva-avatar-float,
+      .tva-avatar-aura,
+      .tva-eye-lid,
+      .tva-pupil,
+      .tva-toast-enter {
+        animation: none !important;
+      }
+    }
+
+    /* Dialog backdrop styling */
+    dialog::backdrop {
+      background-color: rgba(21, 21, 21, 0.82);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #151515; }
+    ::-webkit-scrollbar-thumb { background: #303030; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C44B00; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- App Shell -->
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-low border-b border-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-primary-container border border-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">schedule</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tracking-wider uppercase">TVA Chrono-Terminal</span>
+              <span id="header-current-date" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary tabular-nums">LOADING TIMELINE...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Settings -->
+        <div class="flex items-center gap-gutter-sm flex-1 max-w-md justify-end">
+          <label class="relative flex items-center w-full max-w-xs">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" placeholder="Search events or objectives..." class="w-full rounded bg-surface border border-outline text-on-surface placeholder-on-surface-variant pl-10 pr-gutter-md py-gutter-xs font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <button id="btn-open-settings" type="button" aria-label="Open timeline settings" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright hover:border-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Body Wrapper -->
+    <div class="flex-1 max-w-[1440px] w-full mx-auto flex relative">
+
+      <!-- Mobile Sidebar Backdrop -->
+      <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-surface/80 lg:hidden" hidden></div>
+
+      <!-- Sidebar Navigation -->
+      <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-60 shrink-0 bg-surface-container-low border-r border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-lg -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter min-h-screen lg:min-h-0">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between lg:hidden pb-gutter-sm border-b border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">TVA Sectors</span>
+            <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="w-8 h-8 inline-flex items-center justify-center rounded bg-surface-container text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <nav aria-label="Primary sections" class="flex flex-col gap-gutter-xs">
+            <button type="button" data-nav-view="dashboard" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-body text-body-md transition-colors duration-state-change bg-primary-container text-on-primary-container border border-primary-deep">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="body-md">Dashboard</span>
+            </button>
+            <button type="button" data-nav-view="calendar" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change border border-transparent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="body-md">Calendar</span>
+            </button>
+            <button type="button" data-nav-view="all" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change border border-transparent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">list_alt</span>
+              <span data-design-text-token="body-md">All Events</span>
+            </button>
+            <button type="button" data-nav-view="upcoming" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change border border-transparent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upcoming</span>
+              <span data-design-text-token="body-md">Upcoming</span>
+            </button>
+            <button type="button" data-nav-view="completed" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change border border-transparent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+              <span data-design-text-token="body-md">Completed</span>
+            </button>
+            <button type="button" data-nav-action="settings" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change border border-transparent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="body-md">Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- TVA Terminal Status Box -->
+        <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Branch Status</span>
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Sacred Timeline Synced</p>
+          <p id="sidebar-clock-time" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">00:00:00</p>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg min-w-0">
+
+        <!-- Hero Action Header -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 id="view-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Timeline Command</h1>
+            <p id="view-subheading" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Monitor upcoming nexus appointments and manage your monthly schedule.</p>
+          </div>
+
+          <button id="btn-add-event" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider shadow-[0_0_24px_rgba(255,107,0,0.32)] hover:bg-primary-bright active:bg-primary-deep transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add Event</span>
+          </button>
+        </section>
+
+        <!-- Primary Dashboard Grid: Monthly Calendar + Clock Avatar -->
+        <section id="section-hero-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- A. Monthly Calendar -->
+          <div id="calendar-panel" class="xl:col-span-7 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">calendar_month</span>
+                <h2 id="calendar-month-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">December 2026</h2>
+              </div>
+
+              <div class="flex items-center gap-gutter-xs">
+                <button id="cal-prev-year" type="button" aria-label="Previous year" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                  «
+                </button>
+                <button id="cal-prev-month" type="button" aria-label="Previous month" class="w-9 h-8 inline-flex items-center justify-center rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright hover:border-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <button id="cal-today-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-container border border-outline-variant text-secondary hover:border-primary hover:text-primary-bright font-label text-label-sm uppercase transition-colors duration-state-change">
+                  Today
+                </button>
+                <button id="cal-next-month" type="button" aria-label="Next month" class="w-9 h-8 inline-flex items-center justify-center rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright hover:border-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                </button>
+                <button id="cal-next-year" type="button" aria-label="Next year" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                  »
+                </button>
+              </div>
+            </div>
+
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 gap-gutter-xs text-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant py-gutter-xs">Sun</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant py-gutter-xs">Mon</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant py-gutter-xs">Tue</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant py-gutter-xs">Wed</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant py-gutter-xs">Thu</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant py-gutter-xs">Fri</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant py-gutter-xs">Sat</span>
+            </div>
+
+            <!-- Calendar Days Grid -->
+            <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs flex-1"></div>
+
+            <!-- Selected Date Footer Bar -->
+            <div class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span id="selected-date-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select a date to view or schedule events.</span>
+              </div>
+              <button id="btn-add-for-selected-date" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container border border-primary-deep text-primary-bright hover:bg-primary-container font-label text-label-sm uppercase transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Schedule Selected Day</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- B. Animated Clock Avatar & Countdown -->
+          <div id="clock-avatar-panel" class="xl:col-span-5 rounded-lg bg-surface-container-low border border-primary-deep p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md shadow-[0_0_32px_rgba(255,107,0,0.12)]">
+            <div class="w-full flex items-center justify-between">
+              <span id="avatar-status-badge" data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary-deep">
+                NEXT APPOINTMENT
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">MISS MINUTES UNIT</span>
+            </div>
+
+            <!-- Interactive Clock Avatar Button -->
+            <button id="clock-avatar-trigger" type="button" aria-label="Inspect next appointment details" class="group relative flex flex-col items-center justify-center p-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright cursor-pointer">
+              <div class="tva-avatar-float relative w-48 h-48 flex items-center justify-center">
+                <!-- Custom SVG TVA Orange Clock Character -->
+                <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_0_24px_rgba(255,107,0,0.45)]" aria-hidden="true">
+                  <!-- Outer Pulsing Aura -->
+                  <circle cx="110" cy="110" r="98" fill="none" stroke="#FF6B00" stroke-width="2" stroke-dasharray="6 6" class="tva-avatar-aura"></circle>
+                  <!-- Clock Body -->
+                  <circle cx="110" cy="110" r="86" fill="#FF6B00" stroke="#C44B00" stroke-width="6"></circle>
+                  <circle cx="110" cy="110" r="76" fill="#FF8C00" stroke="#F4E9D8" stroke-width="2.5" opacity="0.95"></circle>
+
+                  <!-- Clock Tick Marks (12, 3, 6, 9 + intermediates) -->
+                  <g stroke="#151515" stroke-width="3" stroke-linecap="round">
+                    <line x1="110" y1="38" x2="110" y2="48"></line>
+                    <line x1="110" y1="172" x2="110" y2="182"></line>
+                    <line x1="38" y1="110" x2="48" y2="110"></line>
+                    <line x1="172" y1="110" x2="182" y2="110"></line>
+                    <line x1="146" y1="48" x2="141" y2="56" stroke-width="2"></line>
+                    <line x1="172" y1="74" x2="164" y2="79" stroke-width="2"></line>
+                    <line x1="172" y1="146" x2="164" y2="141" stroke-width="2"></line>
+                    <line x1="146" y1="172" x2="141" y2="164" stroke-width="2"></line>
+                    <line x1="74" y1="172" x2="79" y2="164" stroke-width="2"></line>
+                    <line x1="48" y1="146" x2="56" y2="141" stroke-width="2"></line>
+                    <line x1="48" y1="74" x2="56" y2="79" stroke-width="2"></line>
+                    <line x1="74" y1="48" x2="79" y2="56" stroke-width="2"></line>
+                  </g>
+
+                  <!-- Live Clock Hands (behind face features, subtle) -->
+                  <g opacity="0.35">
+                    <line id="svg-hour-hand" x1="110" y1="110" x2="110" y2="72" stroke="#151515" stroke-width="5" stroke-linecap="round"></line>
+                    <line id="svg-minute-hand" x1="110" y1="110" x2="145" y2="110" stroke="#151515" stroke-width="3.5" stroke-linecap="round"></line>
+                  </g>
+
+                  <!-- Expressive Eyes with Blink & Pupil Look -->
+                  <g class="tva-eye-lid">
+                    <!-- Left Eye -->
+                    <ellipse cx="86" cy="92" rx="13" ry="17" fill="#F4E9D8" stroke="#151515" stroke-width="2.5"></ellipse>
+                    <g class="tva-pupil">
+                      <circle cx="87" cy="93" r="6" fill="#151515"></circle>
+                      <circle cx="89" cy="90" r="2.2" fill="#F4E9D8"></circle>
+                    </g>
+                    <!-- Right Eye -->
+                    <ellipse cx="134" cy="92" rx="13" ry="17" fill="#F4E9D8" stroke="#151515" stroke-width="2.5"></ellipse>
+                    <g class="tva-pupil">
+                      <circle cx="135" cy="93" r="6" fill="#151515"></circle>
+                      <circle cx="137" cy="90" r="2.2" fill="#F4E9D8"></circle>
+                    </g>
+                  </g>
+
+                  <!-- Friendly Retro-Quirky Mouth -->
+                  <path id="svg-avatar-mouth" d="M 88 130 Q 110 148 132 130" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"></path>
+                  <!-- Cheeks -->
+                  <ellipse cx="66" cy="118" rx="7" ry="4" fill="#C44B00" opacity="0.45"></ellipse>
+                  <ellipse cx="154" cy="118" rx="7" ry="4" fill="#C44B00" opacity="0.45"></ellipse>
+
+                  <!-- Center Pin -->
+                  <circle cx="110" cy="110" r="4" fill="#151515"></circle>
+                </svg>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant group-hover:text-primary-bright transition-colors duration-state-change mt-gutter-xs">
+                Click clock for full briefing
+              </span>
+            </button>
+
+            <!-- Countdown & Next Event Info -->
+            <div class="w-full rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 id="avatar-event-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Loading next appointment...
+              </h3>
+              <p id="avatar-event-datetime" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">
+                --
+              </p>
+              <div id="avatar-countdown" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-primary-bright tabular-nums tracking-wider pt-gutter-xs">
+                00 : 00 : 00
+              </div>
+              <p id="avatar-idle-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant" hidden>
+                Schedule a new event to begin temporal tracking.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section id="section-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Month Total</span>
+              <span class="material-symbols-outlined text-secondary text-[18px]" aria-hidden="true">date_range</span>
+            </div>
+            <p id="stat-month-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Events this month</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Upcoming</span>
+              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">upcoming</span>
+            </div>
+            <p id="stat-upcoming" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-bright tabular-nums">0</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Active future items</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Pending</span>
+              <span class="material-symbols-outlined text-warning text-[18px]" aria-hidden="true">pending_actions</span>
+            </div>
+            <p id="stat-pending" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Awaiting completion</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Completed</span>
+              <span class="material-symbols-outlined text-success text-[18px]" aria-hidden="true">check_circle</span>
+            </div>
+            <p id="stat-completed" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">0</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Logged as resolved</span>
+          </article>
+        </section>
+
+        <!-- Below Dashboard: Today's / Selected Day Schedule + Upcoming & Filtered Events -->
+        <section id="section-schedules" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Today's / Selected Day Timeline -->
+          <div id="day-schedule-panel" class="lg:col-span-5 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+              <div>
+                <h2 id="day-schedule-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Today&#39;s Schedule</h2>
+                <p id="day-schedule-date" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">--</p>
+              </div>
+              <span id="day-schedule-count" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant tabular-nums">0 items</span>
+            </div>
+
+            <div id="day-schedule-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+          <!-- Upcoming / Filtered Events Explorer -->
+          <div id="events-explorer-panel" class="lg:col-span-7 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+              <div>
+                <h2 id="explorer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Upcoming Events</h2>
+                <p id="explorer-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Chronological queue with nearest appointments first</p>
+              </div>
+
+              <!-- Filter Controls -->
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <select id="filter-category" aria-label="Filter by category" class="rounded bg-surface-container border border-outline text-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="all">All Categories</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Work">Work</option>
+                  <option value="Education">Education</option>
+                  <option value="Health">Health</option>
+                  <option value="Meetings">Meetings</option>
+                  <option value="Important">Important</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                <select id="filter-priority" aria-label="Filter by priority" class="rounded bg-surface-container border border-outline text-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="all">All Priorities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+
+                <select id="filter-status" aria-label="Filter by status" class="rounded bg-surface-container border border-outline text-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="pending">Pending</option>
+                  <option value="all">All Status</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="events-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Event Creation / Edit Modal -->
+  <dialog id="event-form-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="event-modal-title" class="rounded-lg bg-surface-container-low border border-primary-deep text-on-surface p-0 max-w-2xl w-[94vw] shadow-[0_0_48px_rgba(0,0,0,0.75)]">
+    <form id="event-form" novalidate class="flex flex-col">
+      <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline-variant">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">TVA Event Logger</span>
+          <h2 id="event-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Log Timeline Event</h2>
+        </div>
+        <button id="close-event-modal" type="button" aria-label="Close dialog" class="w-9 h-9 inline-flex items-center justify-center rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md max-h-[70vh] overflow-y-auto">
+        <input type="hidden" id="field-event-id">
+
+        <!-- Form Error Banner -->
+        <div id="form-error-banner" role="alert" class="rounded bg-surface-container border border-error p-gutter-sm text-error font-body text-body-sm" hidden></div>
+
+        <!-- Title -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Event Title *</span>
+          <input id="field-title" type="text" required placeholder="e.g. Sacred Timeline Briefing" class="w-full rounded bg-surface border border-outline text-on-surface placeholder-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <!-- Description -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Objective / Description</span>
+          <textarea id="field-description" rows="3" placeholder="Key talking points, deliverables, or temporal notes..." class="w-full rounded bg-surface border border-outline text-on-surface placeholder-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+        </label>
+
+        <!-- Date & Times -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Date *</span>
+            <input id="field-date" type="date" required class="w-full rounded bg-surface border border-outline text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Start Time *</span>
+            <input id="field-start-time" type="time" required class="w-full rounded bg-surface border border-outline text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">End Time</span>
+            <input id="field-end-time" type="time" class="w-full rounded bg-surface border border-outline text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Location -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Location (Optional)</span>
+          <input id="field-location" type="text" placeholder="e.g. Time Theater 4 or Video Link" class="w-full rounded bg-surface border border-outline text-on-surface placeholder-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <!-- Category & Priority -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Category</span>
+            <select id="field-category" class="w-full rounded bg-surface border border-outline text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="Work">Work</option>
+              <option value="Meetings">Meetings</option>
+              <option value="Personal">Personal</option>
+              <option value="Education">Education</option>
+              <option value="Health">Health</option>
+              <option value="Important">Important</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Priority</span>
+            <select id="field-priority" class="w-full rounded bg-surface border border-outline text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Reminder & Recurrence -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Reminder Notification</span>
+            <select id="field-reminder" class="w-full rounded bg-surface border border-outline text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="0">At event time</option>
+              <option value="5">5 minutes before</option>
+              <option value="15" selected>15 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+              <option value="1440">1 day before</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Recurrence</span>
+            <select id="field-recurrence" class="w-full rounded bg-surface border border-outline text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="none">Does not repeat</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm p-gutter-lg border-t border-outline-variant">
+        <button id="cancel-event-modal" type="button" class="px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg uppercase hover:border-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg uppercase shadow-[0_0_20px_rgba(255,107,0,0.28)] hover:bg-primary-bright transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Save Event</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Next Appointment Briefing Modal (Clock Avatar Click) -->
+  <dialog id="briefing-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="briefing-title" class="rounded-lg bg-surface-container-low border border-primary text-on-surface p-0 max-w-lg w-[92vw] shadow-[0_0_48px_rgba(255,107,0,0.22)]">
+    <div class="flex flex-col">
+      <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline-variant">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Next Appointment Briefing</span>
+          <h2 id="briefing-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-xs">Event Title</h2>
+        </div>
+        <button id="close-briefing-modal" type="button" aria-label="Close briefing" class="w-9 h-9 inline-flex items-center justify-center rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="briefing-body" class="p-gutter-lg flex flex-col gap-gutter-md"></div>
+
+      <footer id="briefing-footer" class="flex flex-wrap items-center justify-end gap-gutter-sm p-gutter-lg border-t border-outline-variant"></footer>
+    </div>
+  </dialog>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="delete-confirm-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-modal-title" class="rounded-lg bg-surface-container-low border border-error text-on-surface p-gutter-lg max-w-md w-[92vw]">
+    <div class="flex flex-col gap-gutter-md">
+      <header>
+        <h2 id="delete-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Prune Timeline Event?</h2>
+      </header>
+      <p id="delete-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        Are you sure you want to delete this event? This action cannot be undone.
+      </p>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button id="cancel-delete-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg uppercase">
+          Cancel
+        </button>
+        <button id="confirm-delete-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-error text-on-error font-label text-label-lg uppercase">
+          Delete
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-modal-title" class="rounded-lg bg-surface-container-low border border-outline text-on-surface p-0 max-w-md w-[92vw]">
+    <div class="flex flex-col">
+      <header class="flex items-center justify-between p-gutter-lg border-b border-outline-variant">
+        <h2 id="settings-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Terminal Settings</h2>
+        <button id="close-settings-modal" type="button" aria-label="Close settings" class="w-9 h-9 inline-flex items-center justify-center rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary-bright">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="rounded bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Browser Notifications</p>
+            <p id="notif-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Enable desktop alerts for upcoming reminders.</p>
+          </div>
+          <button id="btn-request-notif" type="button" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm uppercase shrink-0">
+            Enable
+          </button>
+        </div>
+
+        <div class="rounded bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Reset Sample Data</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Restore default TVA demonstration events.</p>
+          </div>
+          <button id="btn-reset-demo" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-container-low border border-outline text-secondary hover:border-primary font-label text-label-sm uppercase shrink-0">
+            Restore
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- In-App Toast Container -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-gutter-lg right-gutter-lg z-50 flex flex-col gap-gutter-sm max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'tva_chrono_events_v1';
+      const NOTIFIED_KEY = 'tva_chrono_notified_v1';
+
+      let memoryEvents = [];
+      let notifiedIds = new Set();
+
+      // Safe storage wrappers for sandboxed srcdoc & local file://
+      function safeReadStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Fallback to in-memory only when sandboxed
+        }
+      }
+
+      function formatDateISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatTimeHHMM(date) {
+        const h = String(date.getHours()).padStart(2, '0');
+        const m = String(date.getMinutes()).padStart(2, '0');
+        return `${h}:${m}`;
+      }
+
+      function buildSeedEvents() {
+        const now = new Date();
+        const inTwoHours = new Date(now.getTime() + (2 * 60 + 14) * 60000);
+        const earlierToday = new Date(now.getTime() - 90 * 60000);
+        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 10, 30);
+        const inThreeDays = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3, 15, 0);
+        const inSixDays = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 6, 9, 0);
+
+        return [
+          {
+            id: 'evt-seed-1',
+            title: 'Sacred Timeline Variance Review',
+            description: 'Inspect branch telemetry with Analyst Mobius and sign off on Q4 temporal projections.',
+            date: formatDateISO(inTwoHours),
+            startTime: formatTimeHHMM(inTwoHours),
+            endTime: '',
+            location: 'Time Theater 04',
+            category: 'Meetings',
+            priority: 'High',
+            reminderMinutes: 15,
+            recurrence: 'none',
+            completed: false,
+            createdAt: now.toISOString()
+          },
+          {
+            id: 'evt-seed-2',
+            title: 'Chrono-Monitor Calibration',
+            description: 'Completed morning diagnostic sweep on local desk terminal.',
+            date: formatDateISO(earlierToday),
+            startTime: formatTimeHHMM(earlierToday),
+            endTime: '',
+            location: 'Sector B Desk',
+            category: 'Work',
+            priority: 'Medium',
+            reminderMinutes: 5,
+            recurrence: 'daily',
+            completed: true,
+            createdAt: now.toISOString()
+          },
+          {
+            id: 'evt-seed-3',
+            title: 'Nexus Energy Audit',
+            description: 'Verify TemPad battery reserves and backup synchronization.',
+            date: formatDateISO(tomorrow),
+            startTime: '10:30',
+            endTime: '11:30',
+            location: 'Engineering Bay',
+            category: 'Important',
+            priority: 'Critical',
+            reminderMinutes: 30,
+            recurrence: 'weekly',
+            completed: false,
+            createdAt: now.toISOString()
+          },
+          {
+            id: 'evt-seed-4',
+            title: 'Temporal Mechanics Seminar',
+            description: 'Guest briefing on multiversal branching containment.',
+            date: formatDateISO(inThreeDays),
+            startTime: '15:00',
+            endTime: '16:15',
+            location: 'Archives Hall',
+            category: 'Education',
+            priority: 'Medium',
+            reminderMinutes: 60,
+            recurrence: 'none',
+            completed: false,
+            createdAt: now.toISOString()
+          },
+          {
+            id: 'evt-seed-5',
+            title: 'Annual Wellness Check',
+            description: 'Routine TVA medical clearance and ocular scan.',
+            date: formatDateISO(inSixDays),
+            startTime: '09:00',
+            endTime: '09:45',
+            location: 'Med-Bay 2',
+            category: 'Health',
+            priority: 'Low',
+            reminderMinutes: 1440,
+            recurrence: 'yearly',
+            completed: false,
+            createdAt: now.toISOString()
+          }
+        ];
+      }
+
+      function loadEvents() {
+        const raw = safeReadStorage(STORAGE_KEY);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              memoryEvents = parsed;
+              return;
+            }
+          } catch (e) {}
+        }
+        memoryEvents = buildSeedEvents();
+        saveEvents();
+      }
+
+      function saveEvents() {
+        safeWriteStorage(STORAGE_KEY, JSON.stringify(memoryEvents));
+      }
+
+      function loadNotified() {
+        const raw = safeReadStorage(NOTIFIED_KEY);
+        if (raw) {
+          try {
+            notifiedIds = new Set(JSON.parse(raw));
+          } catch (e) {}
+        }
+      }
+
+      function saveNotified() {
+        safeWriteStorage(NOTIFIED_KEY, JSON.stringify(Array.from(notifiedIds)));
+      }
+
+      // Application State
+      const today = new Date();
+      const state = {
+        viewYear: today.getFullYear(),
+        viewMonth: today.getMonth(),
+        selectedDate: formatDateISO(today),
+        activeNav: 'dashboard',
+        searchQuery: '',
+        filterCategory: 'all',
+        filterPriority: 'all',
+        filterStatus: 'pending',
+        pendingDeleteId: null
+      };
+
+      // DOM Elements
+      const headerDateEl = document.getElementById('header-current-date');
+      const sidebarClockEl = document.getElementById('sidebar-clock-time');
+      const calendarTitleEl = document.getElementById('calendar-month-title');
+      const calendarGridEl = document.getElementById('calendar-grid');
+      const selectedDateSummaryEl = document.getElementById('selected-date-summary');
+      const dayScheduleTitleEl = document.getElementById('day-schedule-title');
+      const dayScheduleDateEl = document.getElementById('day-schedule-date');
+      const dayScheduleCountEl = document.getElementById('day-schedule-count');
+      const dayScheduleListEl = document.getElementById('day-schedule-list');
+      const eventsListGridEl = document.getElementById('events-list-grid');
+      const explorerTitleEl = document.getElementById('explorer-title');
+      const explorerSubtitleEl = document.getElementById('explorer-subtitle');
+
+      // Avatar DOM
+      const avatarStatusBadgeEl = document.getElementById('avatar-status-badge');
+      const avatarTitleEl = document.getElementById('avatar-event-title');
+      const avatarDateTimeEl = document.getElementById('avatar-event-datetime');
+      const avatarCountdownEl = document.getElementById('avatar-countdown');
+      const avatarIdleHintEl = document.getElementById('avatar-idle-hint');
+      const svgHourHand = document.getElementById('svg-hour-hand');
+      const svgMinuteHand = document.getElementById('svg-minute-hand');
+      const svgMouth = document.getElementById('svg-avatar-mouth');
+
+      // Modals
+      const eventFormModal = document.getElementById('event-form-modal');
+      const eventForm = document.getElementById('event-form');
+      const formErrorBanner = document.getElementById('form-error-banner');
+      const briefingModal = document.getElementById('briefing-modal');
+      const deleteConfirmModal = document.getElementById('delete-confirm-modal');
+      const settingsModal = document.getElementById('settings-modal');
+      const toastContainer = document.getElementById('toast-container');
+
+      function getEventTimestamp(ev) {
+        const [y, m, d] = ev.date.split('-').map(Number);
+        const [hh, mm] = (ev.startTime || '00:00').split(':').map(Number);
+        return new Date(y, m - 1, d, hh, mm, 0, 0).getTime();
+      }
+
+      function getNextUpcomingEvent() {
+        const nowMs = Date.now();
+        const upcoming = memoryEvents
+          .filter(ev => !ev.completed && getEventTimestamp(ev) > nowMs)
+          .sort((a, b) => getEventTimestamp(a) - getEventTimestamp(b));
+        return upcoming[0] || null;
+      }
+
+      function formatDuration(ms) {
+        if (ms <= 0) return '00 : 00 : 00';
+        const totalSec = Math.floor(ms / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const hh = String(hours).padStart(2, '0');
+        const mm = String(mins).padStart(2, '0');
+        const ss = String(secs).padStart(2, '0');
+        return days > 0 ? `${days}d ${hh} : ${mm} : ${ss}` : `${hh} : ${mm} : ${ss}`;
+      }
+
+      function formatHumanDate(isoDate) {
+        const [y, m, d] = isoDate.split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getPriorityStyle(priority) {
+        switch (priority) {
+          case 'Critical': return 'text-error border-error';
+          case 'High': return 'text-primary-bright border-primary';
+          case 'Medium': return 'text-secondary border-outline';
+          default: return 'text-on-surface-variant border-outline-variant';
+        }
+      }
+
+      function showToast(title, body) {
+        const toast = document.createElement('div');
+        toast.className = 'tva-toast-enter pointer-events-auto rounded-md bg-surface-container border border-primary p-gutter-md shadow-[0_0_24px_rgba(255,107,0,0.25)] flex items-start gap-gutter-sm';
+        toast.innerHTML = `
+          <span class="material-symbols-outlined text-primary text-[20px] shrink-0" aria-hidden="true">notifications_active</span>
+          <div class="flex-1 min-w-0">
+            <p class="font-label text-label-sm uppercase text-primary">${escapeHtml(title)}</p>
+            <p class="font-body text-body-sm text-on-surface mt-gutter-xs">${escapeHtml(body)}</p>
+          </div>
+          <button type="button" aria-label="Dismiss notification" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        `;
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentNode) toast.remove();
+        }, 6000);
+      }
+
+      function checkReminders() {
+        const nowMs = Date.now();
+        memoryEvents.forEach(ev => {
+          if (ev.completed) return;
+          const evMs = getEventTimestamp(ev);
+          const triggerMs = evMs - (Number(ev.reminderMinutes || 0) * 60000);
+          if (nowMs >= triggerMs && nowMs <= evMs + 60000 && !notifiedIds.has(ev.id)) {
+            notifiedIds.add(ev.id);
+            saveNotified();
+            const msg = `${ev.title} at ${ev.startTime}${ev.location ? ' (' + ev.location + ')' : ''}`;
+            showToast('TVA Reminder Alert', msg);
+            if ('Notification' in window && Notification.permission === 'granted') {
+              try {
+                new Notification('TVA Chrono-Terminal', { body: msg });
+              } catch (e) {}
+            }
+          }
+        });
+      }
+
+      function updateLiveClockAndCountdown() {
+        const now = new Date();
+        headerDateEl.textContent = now.toLocaleDateString('en-US', {
+          weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+        }).toUpperCase();
+        sidebarClockEl.textContent = now.toLocaleTimeString('en-US', { hour12: false });
+
+        // Update SVG analog clock hands
+        const mins = now.getMinutes();
+        const hrs = (now.getHours() % 12) + mins / 60;
+        const minAngle = mins * 6;
+        const hrAngle = hrs * 30;
+        svgMinuteHand.setAttribute('transform', `rotate(${minAngle} 110 110)`);
+        svgHourHand.setAttribute('transform', `rotate(${hrAngle} 110 110)`);
+
+        // Update Next Appointment Countdown
+        const nextEv = getNextUpcomingEvent();
+        if (nextEv) {
+          const diff = getEventTimestamp(nextEv) - now.getTime();
+          avatarStatusBadgeEl.textContent = 'NEXT APPOINTMENT';
+          avatarTitleEl.textContent = nextEv.title;
+          avatarDateTimeEl.textContent = `${formatHumanDate(nextEv.date)} · ${nextEv.startTime}`;
+          avatarCountdownEl.textContent = formatDuration(diff);
+          avatarCountdownEl.hidden = false;
+          avatarIdleHintEl.hidden = true;
+          svgMouth.setAttribute('d', 'M 88 130 Q 110 148 132 130');
+        } else {
+          avatarStatusBadgeEl.textContent = 'TIMELINE CLEAR';
+          avatarTitleEl.textContent = 'Your timeline is clear.';
+          avatarDateTimeEl.textContent = 'No upcoming events scheduled';
+          avatarCountdownEl.hidden = true;
+          avatarIdleHintEl.hidden = false;
+          svgMouth.setAttribute('d', 'M 92 134 Q 110 140 128 134');
+        }
+
+        checkReminders();
+      }
+
+      function renderCalendar() {
+        const year = state.viewYear;
+        const month = state.viewMonth;
+        const monthDate = new Date(year, month, 1);
+        calendarTitleEl.textContent = monthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+        const firstDayIdx = monthDate.getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayIso = formatDateISO(new Date());
+
+        // Map events per date
+        const eventsByDate = {};
+        memoryEvents.forEach(ev => {
+          if (!eventsByDate[ev.date]) eventsByDate[ev.date] = [];
+          eventsByDate[ev.date].push(ev);
+        });
+
+        calendarGridEl.innerHTML = '';
+
+        // Leading blank cells
+        for (let i = 0; i < firstDayIdx; i++) {
+          const blank = document.createElement('div');
+          blank.className = 'min-h-[54px] rounded bg-surface/40';
+          calendarGridEl.appendChild(blank);
+        }
+
+        // Day cells
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(year, month, day);
+          const iso = formatDateISO(cellDate);
+          const dayEvents = eventsByDate[iso] || [];
+          const pendingCount = dayEvents.filter(e => !e.completed).length;
+          const isToday = iso === todayIso;
+          const isSelected = iso === state.selectedDate;
+          const isPast = iso < todayIso;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.date = iso;
+
+          let classes = 'min-h-[54px] rounded p-gutter-xs flex flex-col items-center justify-between border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ';
+          if (isSelected) {
+            classes += 'bg-primary-container border-primary text-on-primary-container shadow-[0_0_16px_rgba(255,107,0,0.22)]';
+          } else if (isToday) {
+            classes += 'bg-surface-container border-primary-bright text-primary-bright';
+          } else if (isPast) {
+            classes += 'bg-surface border-outline-variant/60 text-on-surface-variant hover:border-outline';
+          } else {
+            classes += 'bg-surface-container border-outline-variant text-on-surface hover:border-primary';
+          }
+          btn.className = classes;
+
+          const dotsHtml = dayEvents.slice(0, 3).map(ev =>
+            `<span class="w-1.5 h-1.5 rounded-full ${ev.completed ? 'bg-success' : 'bg-primary'}" aria-hidden="true"></span>`
+          ).join('');
+
+          btn.innerHTML = `
+            <span class="font-label text-label-sm tabular-nums">${day}</span>
+            <div class="flex items-center gap-1 min-h-[8px]">${dotsHtml}${dayEvents.length > 3 ? '<span class="font-label text-label-sm text-primary leading-none">+</span>' : ''}</div>
+          `;
+
+          btn.addEventListener('click', () => {
+            state.selectedDate = iso;
+            renderCalendar();
+            renderDaySchedule();
+          });
+
+          calendarGridEl.appendChild(btn);
+        }
+
+        const selEvents = eventsByDate[state.selectedDate] || [];
+        selectedDateSummaryEl.textContent = `${formatHumanDate(state.selectedDate)} · ${selEvents.length} scheduled event${selEvents.length === 1 ? '' : 's'}`;
+      }
+
+      function renderDaySchedule() {
+        const todayIso = formatDateISO(new Date());
+        const isToday = state.selectedDate === todayIso;
+        dayScheduleTitleEl.textContent = isToday ? "Today's Schedule" : 'Selected Day Schedule';
+        dayScheduleDateEl.textContent = formatHumanDate(state.selectedDate).toUpperCase();
+
+        const dayEvents = memoryEvents
+          .filter(ev => ev.date === state.selectedDate)
+          .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
+
+        dayScheduleCountEl.textContent = `${dayEvents.length} item${dayEvents.length === 1 ? '' : 's'}`;
+        dayScheduleListEl.innerHTML = '';
+
+        if (dayEvents.length === 0) {
+          dayScheduleListEl.innerHTML = `
+            <div class="rounded bg-surface-container border border-outline-variant p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-surface-variant text-[28px]" aria-hidden="true">event_available</span>
+              <p class="font-body text-body-sm text-on-surface-variant">No events scheduled for this date.</p>
+            </div>
+          `;
+          return;
+        }
+
+        dayEvents.forEach(ev => {
+          const row = document.createElement('div');
+          row.className = `rounded-md ${ev.completed ? 'bg-surface-container-low border-outline-variant' : 'bg-surface-container border-outline-variant hover:border-primary'} border p-gutter-md flex items-start justify-between gap-gutter-sm transition-colors duration-state-change`;
+          row.innerHTML = `
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <button type="button" data-action="toggle-complete" data-id="${ev.id}" aria-label="${ev.completed ? 'Restore event' : 'Mark completed'}" class="mt-0.5 w-5 h-5 rounded-sm border ${ev.completed ? 'bg-success border-success text-on-success' : 'border-primary text-transparent hover:bg-primary-container'} flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="font-label text-label-sm text-primary tabular-nums">${escapeHtml(ev.startTime)}${ev.endTime ? '–' + escapeHtml(ev.endTime) : ''}</span>
+                  <span class="font-label text-label-sm text-secondary uppercase">${escapeHtml(ev.category)}</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface ${ev.completed ? 'line-through' : ''}">${escapeHtml(ev.title)}</p>
+                ${ev.location ? `<p class="font-body text-body-sm text-on-surface-variant">${escapeHtml(ev.location)}</p>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-action="edit" data-id="${ev.id}" aria-label="Edit event" class="w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-primary-bright flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" data-action="delete" data-id="${ev.id}" aria-label="Delete event" class="w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-error flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          `;
+          dayScheduleListEl.appendChild(row);
+        });
+      }
+
+      function renderEventsExplorer() {
+        const nowMs = Date.now();
+        const q = state.searchQuery.trim().toLowerCase();
+
+        let filtered = memoryEvents.filter(ev => {
+          if (state.filterCategory !== 'all' && ev.category !== state.filterCategory) return false;
+          if (state.filterPriority !== 'all' && ev.priority !== state.filterPriority) return false;
+
+          if (state.activeNav === 'upcoming') {
+            if (ev.completed || getEventTimestamp(ev) <= nowMs) return false;
+          } else if (state.activeNav === 'completed') {
+            if (!ev.completed) return false;
+          } else {
+            if (state.filterStatus === 'pending' && ev.completed) return false;
+            if (state.filterStatus === 'completed' && !ev.completed) return false;
+            if (state.activeNav === 'dashboard' && state.filterStatus === 'pending' && getEventTimestamp(ev) <= nowMs) {
+              return false;
+            }
+          }
+
+          if (q) {
+            const hay = `${ev.title} ${ev.description || ''} ${ev.location || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => getEventTimestamp(a) - getEventTimestamp(b));
+
+        if (state.activeNav === 'completed') {
+          explorerTitleEl.textContent = 'Completed Events';
+          explorerSubtitleEl.textContent = 'Resolved timeline history — restore or remove entries';
+        } else if (state.activeNav === 'all') {
+          explorerTitleEl.textContent = 'All Timeline Events';
+          explorerSubtitleEl.textContent = 'Complete log across past, present, and future dates';
+        } else {
+          explorerTitleEl.textContent = 'Upcoming Events';
+          explorerSubtitleEl.textContent = 'Chronological queue with nearest appointments first';
+        }
+
+        eventsListGridEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          eventsListGridEl.innerHTML = `
+            <div class="col-span-full rounded-md bg-surface-container border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[32px]" aria-hidden="true">hourglass_empty</span>
+              <p class="font-title text-title-md text-on-surface">No matching events found</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Adjust your filters or schedule a new event on the timeline.</p>
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach(ev => {
+          const diff = getEventTimestamp(ev) - nowMs;
+          const timeStatus = ev.completed
+            ? 'Completed'
+            : diff > 0
+              ? `In ${formatDuration(diff)}`
+              : 'Past Due';
+
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = `rounded-md ${ev.completed ? 'bg-surface-container-low' : 'bg-surface-container'} border border-outline-variant hover:border-primary p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change h-full`;
+
+          card.innerHTML = `
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-primary">${escapeHtml(ev.category)}</span>
+                <span class="font-label text-label-sm uppercase px-gutter-xs py-0.5 rounded border ${getPriorityStyle(ev.priority)}">${escapeHtml(ev.priority)}</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface ${ev.completed ? 'line-through' : ''}">${escapeHtml(ev.title)}</h3>
+              <p class="font-label text-label-sm text-secondary tabular-nums">${formatHumanDate(ev.date)} · ${escapeHtml(ev.startTime)}</p>
+              ${ev.description ? `<p class="font-body text-body-sm text-on-surface-variant text-pretty line-clamp-2">${escapeHtml(ev.description)}</p>` : ''}
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-sm ${ev.completed ? 'text-success' : 'text-primary-bright'} tabular-nums">${timeStatus}</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-action="toggle-complete" data-id="${ev.id}" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary font-label text-label-sm">
+                  ${ev.completed ? 'Restore' : 'Complete'}
+                </button>
+                <button type="button" data-action="edit" data-id="${ev.id}" aria-label="Edit event" class="w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-primary-bright flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" data-action="delete" data-id="${ev.id}" aria-label="Delete event" class="w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-error flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </footer>
+          `;
+          eventsListGridEl.appendChild(card);
+        });
+      }
+
+      function renderStats() {
+        const now = new Date();
+        const nowMs = now.getTime();
+        const monthPrefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}`;
+
+        const monthTotal = memoryEvents.filter(ev => ev.date.startsWith(monthPrefix)).length;
+        const upcomingCount = memoryEvents.filter(ev => !ev.completed && getEventTimestamp(ev) > nowMs).length;
+        const pendingCount = memoryEvents.filter(ev => !ev.completed).length;
+        const completedCount = memoryEvents.filter(ev => ev.completed).length;
+
+        document.getElementById('stat-month-total').textContent = String(monthTotal).padStart(2, '0');
+        document.getElementById('stat-upcoming').textContent = String(upcomingCount).padStart(2, '0');
+        document.getElementById('stat-pending').textContent = String(pendingCount).padStart(2, '0');
+        document.getElementById('stat-completed').textContent = String(completedCount).padStart(2, '0');
+      }
+
+      function renderAll() {
+        renderCalendar();
+        renderDaySchedule();
+        renderEventsExplorer();
+        renderStats();
+        updateLiveClockAndCountdown();
+      }
+
+      // Open Event Modal (New or Edit)
+      function openEventModal(options = {}) {
+        formErrorBanner.hidden = true;
+        formErrorBanner.textContent = '';
+
+        if (options.event) {
+          const ev = options.event;
+          document.getElementById('event-modal-title').textContent = 'Edit Timeline Event';
+          document.getElementById('field-event-id').value = ev.id;
+          document.getElementById('field-title').value = ev.title;
+          document.getElementById('field-description').value = ev.description || '';
+          document.getElementById('field-date').value = ev.date;
+          document.getElementById('field-start-time').value = ev.startTime;
+          document.getElementById('field-end-time').value = ev.endTime || '';
+          document.getElementById('field-location').value = ev.location || '';
+          document.getElementById('field-category').value = ev.category;
+          document.getElementById('field-priority').value = ev.priority;
+          document.getElementById('field-reminder').value = String(ev.reminderMinutes ?? 15);
+          document.getElementById('field-recurrence').value = ev.recurrence || 'none';
+        } else {
+          eventForm.reset();
+          document.getElementById('event-modal-title').textContent = 'Log Timeline Event';
+          document.getElementById('field-event-id').value = '';
+          document.getElementById('field-date').value = options.date || state.selectedDate || formatDateISO(new Date());
+          document.getElementById('field-start-time').value = '09:00';
+          document.getElementById('field-priority').value = 'Medium';
+          document.getElementById('field-reminder').value = '15';
+        }
+
+        eventFormModal.showModal();
+      }
+
+      // Open Next Appointment Briefing Modal
+      function openBriefingModal() {
+        const nextEv = getNextUpcomingEvent();
+        const titleEl = document.getElementById('briefing-title');
+        const bodyEl = document.getElementById('briefing-body');
+        const footerEl = document.getElementById('briefing-footer');
+
+        if (!nextEv) {
+          titleEl.textContent = 'Your timeline is clear.';
+          bodyEl.innerHTML = `<p class="font-body text-body-md text-on-surface-variant">There are no upcoming pending appointments on your Sacred Timeline. Schedule a new event to begin live countdown tracking.</p>`;
+          footerEl.innerHTML = `
+            <button type="button" id="briefing-add-btn" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg uppercase">Add Event</button>
+          `;
+          footerEl.querySelector('#briefing-add-btn').addEventListener('click', () => {
+            briefingModal.close();
+            openEventModal();
+          });
+        } else {
+          titleEl.textContent = nextEv.title;
+          bodyEl.innerHTML = `
+            <div class="grid grid-cols-2 gap-gutter-sm rounded bg-surface-container border border-outline-variant p-gutter-md">
+              <div>
+                <span class="font-label text-label-sm uppercase text-secondary">Scheduled</span>
+                <p class="font-body text-body-sm text-on-surface mt-0.5">${formatHumanDate(nextEv.date)} at ${escapeHtml(nextEv.startTime)}</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm uppercase text-secondary">Category &amp; Priority</span>
+                <p class="font-body text-body-sm text-on-surface mt-0.5">${escapeHtml(nextEv.category)} · ${escapeHtml(nextEv.priority)}</p>
+              </div>
+              ${nextEv.location ? `<div class="col-span-2"><span class="font-label text-label-sm uppercase text-secondary">Location</span><p class="font-body text-body-sm text-on-surface mt-0.5">${escapeHtml(nextEv.location)}</p></div>` : ''}
+            </div>
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary">Objective / Description</span>
+              <p class="font-body text-body-md text-on-surface mt-gutter-xs">${escapeHtml(nextEv.description || 'No additional objective recorded.')}</p>
+            </div>
+          `;
+          footerEl.innerHTML = `
+            <button type="button" id="briefing-delete-btn" class="px-gutter-md py-gutter-sm rounded bg-surface-container border border-error text-error font-label text-label-lg uppercase">Delete</button>
+            <button type="button" id="briefing-edit-btn" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg uppercase">Edit Event</button>
+          `;
+          footerEl.querySelector('#briefing-edit-btn').addEventListener('click', () => {
+            briefingModal.close();
+            openEventModal({ event: nextEv });
+          });
+          footerEl.querySelector('#briefing-delete-btn').addEventListener('click', () => {
+            briefingModal.close();
+            requestDeleteEvent(nextEv.id);
+          });
+        }
+        briefingModal.showModal();
+      }
+
+      function requestDeleteEvent(id) {
+        state.pendingDeleteId = id;
+        deleteConfirmModal.showModal();
+      }
+
+      function toggleCompleteEvent(id) {
+        const ev = memoryEvents.find(e => e.id === id);
+        if (!ev) return;
+        ev.completed = !ev.completed;
+        saveEvents();
+        renderAll();
+        showToast(ev.completed ? 'Event Completed' : 'Event Restored', ev.title);
+      }
+
+      // Event Listeners
+      document.getElementById('btn-add-event').addEventListener('click', () => openEventModal());
+      document.getElementById('btn-add-for-selected-date').addEventListener('click', () => openEventModal({ date: state.selectedDate }));
+      document.getElementById('clock-avatar-trigger').addEventListener('click', openBriefingModal);
+
+      document.getElementById('close-event-modal').addEventListener('click', () => eventFormModal.close());
+      document.getElementById('cancel-event-modal').addEventListener('click', () => eventFormModal.close());
+      document.getElementById('close-briefing-modal').addEventListener('click', () => briefingModal.close());
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => deleteConfirmModal.close());
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        if (state.pendingDeleteId) {
+          memoryEvents = memoryEvents.filter(e => e.id !== state.pendingDeleteId);
+          saveEvents();
+          state.pendingDeleteId = null;
+          deleteConfirmModal.close();
+          renderAll();
+          showToast('Event Pruned', 'Timeline entry permanently removed.');
+        }
+      });
+
+      eventForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('field-event-id').value.trim();
+        const title = document.getElementById('field-title').value.trim();
+        const description = document.getElementById('field-description').value.trim();
+        const date = document.getElementById('field-date').value;
+        const startTime = document.getElementById('field-start-time').value;
+        const endTime = document.getElementById('field-end-time').value;
+        const location = document.getElementById('field-location').value.trim();
+        const category = document.getElementById('field-category').value;
+        const priority = document.getElementById('field-priority').value;
+        const reminderMinutes = Number(document.getElementById('field-reminder').value);
+        const recurrence = document.getElementById('field-recurrence').value;
+
+        if (!title) {
+          formErrorBanner.textContent = 'Event title is required.';
+          formErrorBanner.hidden = false;
+          return;
+        }
+        if (!date || !startTime) {
+          formErrorBanner.textContent = 'Date and start time are required.';
+          formErrorBanner.hidden = false;
+          return;
+        }
+        if (endTime && endTime < startTime) {
+          formErrorBanner.textContent = 'End time cannot be earlier than start time.';
+          formErrorBanner.hidden = false;
+          return;
+        }
+
+        if (id) {
+          const idx = memoryEvents.findIndex(ev => ev.id === id);
+          if (idx !== -1) {
+            memoryEvents[idx] = {
+              ...memoryEvents[idx],
+              title, description, date, startTime, endTime, location, category, priority, reminderMinutes, recurrence
+            };
+          }
+          showToast('Event Updated', title);
+        } else {
+          memoryEvents.push({
+            id: 'evt-' + Date.now(),
+            title, description, date, startTime, endTime, location, category, priority, reminderMinutes, recurrence,
+            completed: false,
+            createdAt: new Date().toISOString()
+          });
+          state.selectedDate = date;
+          const [y, m] = date.split('-').map(Number);
+          state.viewYear = y;
+          state.viewMonth = m - 1;
+          showToast('Event Scheduled', `${title} logged for ${formatHumanDate(date)}`);
+        }
+
+        saveEvents();
+        eventFormModal.close();
+        renderAll();
+      });
+
+      // Delegated clicks for Day Schedule & Explorer cards
+      [dayScheduleListEl, eventsListGridEl].forEach(container => {
+        container.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          if (action === 'toggle-complete') toggleCompleteEvent(id);
+          if (action === 'edit') {
+            const ev = memoryEvents.find(item => item.id === id);
+            if (ev) openEventModal({ event: ev });
+          }
+          if (action === 'delete') requestDeleteEvent(id);
+        });
+      });
+
+      // Calendar Navigation
+      document.getElementById('cal-prev-month').addEventListener('click', () => {
+        state.viewMonth -= 1;
+        if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear -= 1; }
+        renderCalendar();
+        renderStats();
+      });
+      document.getElementById('cal-next-month').addEventListener('click', () => {
+        state.viewMonth += 1;
+        if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear += 1; }
+        renderCalendar();
+        renderStats();
+      });
+      document.getElementById('cal-prev-year').addEventListener('click', () => {
+        state.viewYear -= 1;
+        renderCalendar();
+        renderStats();
+      });
+      document.getElementById('cal-next-year').addEventListener('click', () => {
+        state.viewYear += 1;
+        renderCalendar();
+        renderStats();
+      });
+      document.getElementById('cal-today-btn').addEventListener('click', () => {
+        const now = new Date();
+        state.viewYear = now.getFullYear();
+        state.viewMonth = now.getMonth();
+        state.selectedDate = formatDateISO(now);
+        renderAll();
+      });
+
+      // Search & Filters
+      document.getElementById('global-search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderEventsExplorer();
+      });
+      document.getElementById('filter-category').addEventListener('change', (e) => {
+        state.filterCategory = e.target.value;
+        renderEventsExplorer();
+      });
+      document.getElementById('filter-priority').addEventListener('change', (e) => {
+        state.filterPriority = e.target.value;
+        renderEventsExplorer();
+      });
+      document.getElementById('filter-status').addEventListener('change', (e) => {
+        state.filterStatus = e.target.value;
+        renderEventsExplorer();
+      });
+
+      // Sidebar Navigation & Mobile Drawer
+      const sidebarEl = document.getElementById('app-sidebar');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      function toggleSidebar(open) {
+        if (open) {
+          sidebarEl.classList.remove('-translate-x-full');
+          sidebarBackdrop.hidden = false;
+        } else {
+          sidebarEl.classList.add('-translate-x-full');
+          sidebarBackdrop.hidden = true;
+        }
+      }
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => toggleSidebar(false));
+      sidebarBackdrop.addEventListener('click', () => toggleSidebar(false));
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNav = btn.dataset.navView;
+          document.querySelectorAll('.nav-item').forEach(b => {
+            b.className = 'nav-item w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change border border-transparent';
+          });
+          btn.className = 'nav-item w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-body text-body-md transition-colors duration-state-change bg-primary-container text-on-primary-container border border-primary-deep';
+
+          const heroGrid = document.getElementById('section-hero-grid');
+          const statsSec = document.getElementById('section-stats');
+          const dayPanel = document.getElementById('day-schedule-panel');
+          const expPanel = document.getElementById('events-explorer-panel');
+
+          if (state.activeNav === 'dashboard') {
+            heroGrid.hidden = false;
+            statsSec.hidden = false;
+            dayPanel.hidden = false;
+            expPanel.className = 'lg:col-span-7 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md';
+          } else if (state.activeNav === 'calendar') {
+            heroGrid.hidden = false;
+            statsSec.hidden = true;
+            dayPanel.hidden = false;
+            expPanel.className = 'lg:col-span-7 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md';
+          } else {
+            heroGrid.hidden = true;
+            statsSec.hidden = false;
+            dayPanel.hidden = true;
+            expPanel.className = 'lg:col-span-12 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md';
+          }
+
+          renderEventsExplorer();
+          toggleSidebar(false);
+        });
+      });
+
+      // Settings Modal
+      function openSettings() {
+        const statusText = document.getElementById('notif-status-text');
+        if (!('Notification' in window)) {
+          statusText.textContent = 'Browser notifications are not supported in this environment.';
+        } else {
+          statusText.textContent = `Current permission: ${Notification.permission}`;
+        }
+        settingsModal.showModal();
+      }
+
+      document.getElementById('btn-open-settings').addEventListener('click', openSettings);
+      document.querySelector('[data-nav-action="settings"]').addEventListener('click', () => {
+        toggleSidebar(false);
+        openSettings();
+      });
+      document.getElementById('close-settings-modal').addEventListener('click', () => settingsModal.close());
+
+      document.getElementById('btn-request-notif').addEventListener('click', () => {
+        if ('Notification' in window) {
+          Notification.requestPermission().then(perm => {
+            document.getElementById('notif-status-text').textContent = `Current permission: ${perm}`;
+            showToast('Notification Settings', `Permission status: ${perm}`);
+          });
+        } else {
+          showToast('Notifications', 'In-app TVA toast alerts remain active.');
+        }
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        memoryEvents = buildSeedEvents();
+        saveEvents();
+        settingsModal.close();
+        renderAll();
+        showToast('Timeline Reset', 'Default TVA sample events restored.');
+      });
+
+      // Initialize
+      loadEvents();
+      loadNotified();
+      renderAll();
+      setInterval(updateLiveClockAndCountdown, 1000);
+    })();
+  </script>
+
+
+</body></html>

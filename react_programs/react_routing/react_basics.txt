@@ -1,0 +1,33 @@
+navigation Hooks :
+    useNavigate - it allows us to navigate from one page to another without releading the entire browsing page
+    syntax - const navigate = useNavigate()
+
+
+React Routing
+React routing help us create a multiple page experience in a single page application
+
+routing concepts:
+ 1.BrowserRouter - wraps the application and enables routing
+ 2.Routes - hold all the route definitions
+ 3.Route - defines a url and its component 
+ 4.Link - navigates between pages without reloading
+
+ Navigation Hooks
+     useNavigate - it allows us to navigate from one page to another without reloading the entire browser page.
+     syntax - const navigate = useNavigate()
+
+     useParam -used to access dynamic parameters passing trough the url
+     const {id} = useParam() 
+
+     useLocation - to access information about current URL or location of browser
+     const location = useLocation()
+
+     useSearchParam - used to read and update query parameters in the url
+     const [searchParams, setSearchParams] = useSearchParams();
+     searchParams - used to read query parameters
+     setSearchParams - used to update queryparams
+
+Advanced Routing
+ 1. Nested Routes - set a mutiple routes inside a route
+ 2. Route parameters - dynamic routing
+ 3. protected routes - to restrict the acess 

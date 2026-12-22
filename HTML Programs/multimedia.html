@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musichub</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        #header{
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .highlight{
+            color:#e74c3c;
+            font-weight: bold;
+        }
+        .section{
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .media-box{
+            border: 2px dashed #7f8c8d;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            background-color: #ffffff;
+        }
+
+        .gradient-section{
+            background: linear-gradient(to right,#e0f7fa,#ffffff);
+        }
+
+        audio,video,iframe{
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        #footer{
+            text-align: center;
+            padding: 15px;
+            background-color: #2c3e50;
+            color: white;
+            font-size: 15px;
+        }
+
+        a{
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        a:hover{
+            text-decoration: underline;
+            text-transform: uppercase;
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"> 
+        <h1>Welcome to Music hub</h1>
+        <p>Explore different songs,playlist and more.</p>
+    </div>
+
+    <div class="section">
+        <h2>Listen to the vibes 🎶</h2>
+        <p>The waves roll in with a rhythm that feels ancient, carrying secrets from distant shores. Each crest and fall is a reminder of the <span class="highlight">ocean’s timeless conversation with the wind</span>, a melody that soothes and unsettles all at once.</p>
+        <div class="media-box">
+            <audio controls>
+                <source src="fahhhhh.mp3" type="audio/mp3">
+                Your browser does not support audio files
+            </audio>
+        </div>
+    
+    </div>
+    <div class="section">
+    <h2>Watch the vibes 🎶</h2>
+    <p>The waves roll in with a rhythm that feels ancient, carrying secrets from distant shores. Each crest and fall is a reminder of the <span class="highlight">ocean’s timeless conversation with the wind</span>, a melody that soothes and unsettles all at once.</p>
+    <div class="media-box">
+        <!-- The video tag was removed, keeping only the YouTube iframe -->
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/hIHUeuw2yj8?si=RceOooHLLGQYsFFx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+<div class="section gradient-section">
+    <h2>Location: Trivandrum</h2>
+    <p>Use the map below to explore the <span class="highlight">Trivandrum</span> city</p>
+    <div class="media-box">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.9871816482273!2d76.952253!3d8.5006246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05bbd22391dad3%3A0xca5a430d1a63b35!2sKompetenzen%20Technologies!5e0!3m2!1sen!2sin!4v1790835107995!5m2!1sen!2sin" 
+        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+
+</div>
+
+<div id="footer">
+    Explore more on our <a href="https://music.youtube.com/" target="_blank">official site</a> 2026 faana.com
+</div>
+</body>
+</html>

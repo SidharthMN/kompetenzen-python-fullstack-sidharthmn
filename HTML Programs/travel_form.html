@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking</title>
+    <link rel="stylesheet" href="travel_form.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Travel Booking Form</h1>
+        <p>Plan your Next Adventure with Us</p>
+        <form action="thankyou.html" target="_blank"> <!--Redirect-->
+            <label for="fullname">Full Name</label>
+            <input type="text" name="fullname" id="fullname" placeholder="Enter your Full name" required>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Enter your email" required>
+            <label for="phone">Phone Number</label>
+            <input type="tell" name="phone" id="phone" placeholder="Enter Phone number" required>
+            <label for="destination">Choose Destination</label>
+            <select name="destination" id="destination" required>
+                    <option value="">--Select Destination--</option>
+                    <option value="goa">Goa</option>
+                    <option value="manali">Manali</option>
+                    <option value="jammu">Jammu and Kashmir</option>
+                    <option value="punjab">Punjab</option>
+                    <option value="delhi">Delhi</option>
+            </select>
+            <label for="date">Travel Date</label>
+            <input type="date" name="date" id="date" required>
+            <label for="travelers">Number of Travelers</label>
+            <input type="number" name="travelers" id="travelers" min="1" max="30" required >
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="travel-type" value="solo" required>
+                    Solo
+                </label>
+                <label for="">
+                    <input type="radio" name="travel-type" value="solo" required>
+                    Family
+                </label>
+                <label for="">
+                    <input type="radio" name="travel-type" value="friends" required>
+                    Friends
+                </label>
+            </div>
+            <label>Additional Services</label>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="services" value="hotel">
+                    Hotel Booking
+                </label>
+                <label>
+                    <input type="checkbox" name="services" value="transport">
+                    Transport
+                </label>
+                <label>
+                    <input type="checkbox" name="services" value="guide">
+                    Guide
+                </label>
+            </div>
+            <label for="message">Additional Info</label>
+            <textarea name="mesaage" id="message" placeholder="Enter Special Requirement" rows="4"></textarea>
+            <div class="buttons">
+            <button type="submit">Submit Booking</button>
+            <button type="reset">Clear Form</button>
+            <button type="button">OK</button>
+         </div>
+        </div>
+        </form>
+    </div>
+</body>
+</html>

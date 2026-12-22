@@ -1,0 +1,44 @@
+{
+  "name": "WF-04-Global-Error-Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "err-trigger-01",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json || {};\nconst execution = input.execution || {};\nconst workflow = input.workflow || {};\nconst err = execution.error || input.error || {};\n\nconst rawMessage = String(err.message || 'Unknown workflow error');\nconst statusCode = Number(err.httpCode || err.statusCode || 500);\n\nlet code = 'INTERNAL_ERROR';\nlet publicMessage = 'Something went wrong while processing your request. Please retry.';\nlet retryable = true;\nlet mappedStatus = 500;\n\nif (statusCode === 401 || /unauthorized|jwt|token/i.test(rawMessage)) {\n  code = 'UNAUTHORIZED';\n  publicMessage = 'Your session has expired. Please log in again.';\n  retryable = false;\n  mappedStatus = 401;\n} else if (statusCode === 429 || /rate limit|quota/i.test(rawMessage)) {\n  code = 'RATE_LIMITED';\n  publicMessage = 'The AI service is temporarily busy. Please wait a moment and retry.';\n  retryable = true;\n  mappedStatus = 429;\n} else if (statusCode === 408 || statusCode === 504 || /timeout|ETIMEDOUT/i.test(rawMessage)) {\n  code = 'AI_TIMEOUT';\n  publicMessage = 'The AI took too long to respond. Please try again.';\n  retryable = true;\n  mappedStatus = 504;\n} else if (statusCode === 404) {\n  code = 'NOT_FOUND';\n  publicMessage = 'The requested resource could not be found.';\n  retryable = false;\n  mappedStatus = 404;\n} else if (statusCode >= 400 && statusCode < 500) {\n  code = 'INVALID_INPUT';\n  publicMessage = 'The request could not be validated. Please check your input.';\n  retryable = false;\n  mappedStatus = 400;\n}\n\n// Sanitize any accidentally captured secrets from message\nconst sanitizedLogMessage = rawMessage\n  .replace(/Bearer\\s+[A-Za-z0-9\\-._~+/]+=*/gi, 'Bearer [REDACTED]')\n  .replace(/AIza[0-9A-Za-z\\-_]{20,}/g, '[REDACTED_KEY]');\n\nreturn [{\n  json: {\n    log_timestamp: new Date().toISOString(),\n    workflow_id: workflow.id || null,\n    workflow_name: workflow.name || 'unknown',\n    execution_id: execution.id || null,\n    last_node: execution.lastNodeExecuted || null,\n    sanitized_error: sanitizedLogMessage,\n    http_status: mappedStatus,\n    response_body: {\n      success: false,\n      error: {\n        code,\n        message: publicMessage,\n        retryable,\n        request_id: execution.id ? `req_${execution.id}` : `req_${Date.now()}`\n      }\n    }\n  }\n}];"
+      },
+      "id": "err-classify-02",
+      "name": "Classify and Sanitize Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Classify and Sanitize Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": ["aetherchat", "error-handling"]
+}

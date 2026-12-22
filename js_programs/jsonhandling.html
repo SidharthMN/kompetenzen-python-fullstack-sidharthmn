@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON</title>
+</head>
+<body>
+    <script>
+        // let device = {
+        //     "deviceName" : "Smart AC",
+        //     "brand" : "Blue Star",
+        //     "temperature" :  24,
+        //     "isConnected" : true,
+        //     "modes" : ["Cool","Dry","Fan"],
+        //     "owner" : null
+        // }
+        // console.log(device)
+        // console.log("Device Name : ",device.deviceName)
+        // console.log("Device Brand : ",device.brand)
+        // console.log("Temperature : ",device.temperature)
+        // console.log("Connected : ",device.isConnected)
+        // console.log("Available Modes : ",device.modes)
+        // console.log("Owner : ",device.owner)
+
+        // //JSON Data
+
+        // let productJSON = `{
+        //     "name"  : "Wireless Headphones",
+        //     "price" : 1099,
+        //     "brand" : "Boat",
+        //     "available"  : true,
+        // }`
+
+        // console.log(productJSON)
+        //javascript object used with javascript while json is used for data exchange
+        //javascript object can contain functions while json object cannot contain functions
+        //javscript object can contain undefined while Json doesnt support undefined.
+        //javascript directly accessed using properties while json must be parsed before accessing properties.
+
+        //JSON.stringify() - converts javascript object into JSON String.
+        //Syntax -> JSON.stringify(object)
+
+        // let bill = {
+        //     customerName : "Bill Gates",
+        //     meterNumber : 12345,
+        //     unitsConsumed : 150,
+        //     amount : 2500,
+        //     paid : false
+        // }
+        // console.log("Javascript Object ")
+        // console.log(bill)
+
+        // let billJSON = JSON.stringify(bill)
+
+        // console.log("Converted JSON String")
+        // console.log(billJSON)
+        // console.log("Datatype : ",typeof billJSON)
+
+        //JSON.parse() => converts JSON string into javascript object
+
+        // let bookingData = `{
+        //     "bookingID" : 12,
+        //     "destination" : "Goa",
+        //     "travellers" : 2
+        // }`;
+
+        // console.log("JSON String")
+        // console.log(bookingData)
+
+        // let booking = JSON.parse(bookingData);
+
+        // console.log("Converted Javascript Object")
+        // console.log(booking)
+        // console.log("Datatype : ",typeof booking)
+
+        //AJAX and XMLHttpRequest
+
+        // let xhr = new XMLHttpRequest(); 
+        // xhr.open(
+        //     "GET",
+        //     "https://jsonplaceholder.typicode.com/users/1",
+        //     true
+        // )
+
+        // xhr.onreadystatechange = function(){
+        //     if (xhr.readyState===4){
+        //         if(xhr.status===200){
+        //             let user = JSON.parse(xhr.responseText)
+        //             console.log("ID : ",user.id)
+        //             console.log("Name : ",user.name)
+        //         }
+        //         else{
+        //             console.log("Error : ",xhr.status)
+        //         }
+        //     }
+        // }
+        // xhr.send()
+
+        //fetch API with JSON
+        // fetch("https://jsonplaceholder.typicode.com/posts/1")
+        // .then((response) => response.json()) // parse JSON
+        // .then((data) => console.log(data))
+        // .catch((error) => console.log("Error:", error));
+
+
+    </script>
+</body>
+</html>

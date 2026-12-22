@@ -1,0 +1,65 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url("menu_card1.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 20px;
+}
+
+.card{
+    width: 500px;
+    margin: auto;
+    padding: 25px;
+    background-color: rgba(255, 255, 255 ,0.5);
+    border-radius: 10px;
+    box-shadow: 0 18px 25px crimson;
+}
+
+h1{
+    text-align: center;
+    color: #8b008b;
+}
+
+p{
+    text-align: center;
+    color: rgb(255, 0, 55);
+
+}
+
+ul{
+  line-height: 2;
+}
+
+ol{
+  line-height: 2;
+}
+
+dl{
+    line-height: 1.5;
+}
+
+dt{
+    font-weight: bold;
+    color: hsl(0, 0%, 0%);
+}
+
+dd{
+    color: rgb(47, 0, 255);
+    margin-bottom: 20px;
+}
+
+button{
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(128, 128, 128, 0.927);
+    color: white;
+}
+
+button:hover{
+    background-color: #bf00bfe6;
+    font-weight: bold;
+}

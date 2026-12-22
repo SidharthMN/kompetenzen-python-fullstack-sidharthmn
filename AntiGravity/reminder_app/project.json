@@ -1,0 +1,40 @@
+{
+  "name": "projects/17838703467345780392",
+  "title": "Remainder App",
+  "visibility": "PRIVATE",
+  "createTime": "2026-12-14T06:17:24.526078Z",
+  "updateTime": "2026-12-14T06:26:39.456739Z",
+  "projectType": "DESIGN_V2",
+  "origin": "WEB",
+  "designSystem": {
+    "name": "assets/canvas_node_node_8035857148085863601",
+    "displayName": "TVA Chrono-Terminal — Design System"
+  },
+  "screens": [
+    {
+      "name": "projects/17838703467345780392/screens/node_13449298678207606427",
+      "title": "TVA Chrono-Terminal Dashboard",
+      "width": 1280,
+      "height": 1471,
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "file": "screens/tva-chrono-terminal-dashboard.html"
+    },
+    {
+      "name": "projects/17838703467345780392/screens/node_17250041720309742192",
+      "title": "Chrono-Timeline Agenda & Today's Schedule",
+      "width": 1280,
+      "height": 1368,
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "file": "screens/chrono-timeline-agenda-and-todays-schedule.html"
+    }
+  ],
+  "thumbnail": {
+    "name": "projects/17838703467345780392/files/8106260675661421287",
+    "file": "assets/thumbnail.jpg",
+    "width": 512,
+    "height": 512,
+    "mimeType": "image/jpeg"
+  }
+}

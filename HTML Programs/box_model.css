@@ -1,0 +1,62 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #eeeeee;
+    padding: 40px;
+}
+
+#profile{
+    width: 700px;
+    margin: auto;
+    padding: 40px;
+    background-color: white ;
+    border: 3px solid #333333;
+    border-radius: 10px;
+}
+
+#profile h1{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333333;
+}
+
+.student-card{
+    width: 100%;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border: 2px solid #777777;
+    border-radius: 8px;
+}
+
+.student-card h2{
+    margin-bottom: 10px;
+    color: #222222;
+}
+
+.student-card p {
+    line-height: 1.6;
+}
+
+.course{
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #555555;
+}
+.btn{
+   margin-top: 15px;
+   padding: 10px 20px;
+   border: 2px solid #333333;
+   border-radius: 5px;
+   background-color: #333333;
+   color: #eeeeee;
+}
+
+.btn:hover{
+    background-color: #555555;
+}

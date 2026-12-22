@@ -1,0 +1,10 @@
+.navbar{
+    display: flex;
+    gap: 20px;
+    background-color: black;
+    padding: 10px;
+}
+.navbar a{
+    color: #e4e4de;
+    text-decoration: none;
+}

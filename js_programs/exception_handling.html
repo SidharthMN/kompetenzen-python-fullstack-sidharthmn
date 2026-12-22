@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exception Handling</title>
+</head>
+<body>
+    <script>
+        // let balance=6000;
+        // let withdrawAmount = 7000;
+        // try{
+        //     console.log("ATM Transaction Started")
+        //     if (withdrawAmount>balance){
+        //         throw new Error("Insufficient Balance");
+        //     }
+        //     balance=-withdrawAmount;
+        //     console.log("Withdrawal Successful")
+        //     console.log("Remaining Balance : ",balance);
+        // }
+        // catch(error){
+        //     console.log("Transaction Failed",error.message);
+        // }
+        // finally{
+        //     console.log("Nanni UNDEYY....");
+        // }
+
+        // class QuantityError extends Error{
+        //     constructor(message){
+        //         super(message);
+        //         this.name="Quantity Error";
+        //     }
+        //     }
+        //     function placeOrder(quantity){
+        //         try{
+        //             if(quantity<=0){
+        //                 throw new QuantityError("Quantity must be greater than 0")
+        //             }
+        //             console.log("Order placed success");
+        //             console.log("Product Quantity",quantity)
+        //         }
+        //         catch (error){
+        //             console.log("Error name : ",error.name)
+        //             console.log("Error message : ",error.message)
+        //         }
+                
+        //     }
+
+        // placeOrder(0)
+
+        //Error Object and Json Parsing
+        let userData = '{"name":"Sashi","age":110}'
+        try{
+            console.log("Registration Started")
+            let user = JSON.parse(userData)
+            console.log("User Name : ",user.name)
+            console.log("User Age : ",user.age)
+        }
+        catch(error){
+            console.log("Something went wrong.")
+            console.log("Error Name ",error.name)
+            console.log("Error Message ",error.message)
+            console.log("Error Stack ",error.stack)
+        }
+        finally{
+            console.log("Registration Process Completed.")
+        }
+        
+    </script>
+</body>
+</html>

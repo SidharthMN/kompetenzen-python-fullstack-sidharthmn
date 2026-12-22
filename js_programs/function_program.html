@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functional Program </title>
+</head>
+<body>
+<script>
+    //function declaration
+    //syntax
+    //function = functionName(parameters){
+    //code to be executed
+    //return result
+    // } 
+    //    function calculateFinalPrice(price,gst){
+    //         let tax=price*gst/100;
+    //         let finalPrice=tax+price;
+    //         return finalPrice;
+    //    }
+    //    console.log(calculateFinalPrice(10000,18))
+
+    // // Function Expression - Function can be stored in variables
+    //     const add = function(a,b){
+    //         return a+b
+    //     }
+
+    //     console.log(add(3,7))
+    // // Another one
+
+    // const calculateBonus= function(salary,percentage){
+    //     return salary*percentage/100
+    // }
+
+    // console.log(calculateBonus(35000,2))
+
+    // //Arrow function
+    // const square=(x) => x*x;
+    // console.log(square(4))
+
+    // const calculateDiscount=(price,discount)=>{
+    //     return price - discount
+    // }
+    // console.log(calculateDiscount(100,10))
+
+    // // Function with different parameters
+
+    // //1. default parameter
+
+    // function createProfile(name,role="user"){
+    //     console.log("Name : ",name);
+    //     console.log("Role : ",role);
+    // }
+
+    // createProfile("sukhu")
+    // createProfile("sashi","admin")
+
+    // //rest parameters
+
+    // function calculateTotal(...prices){
+    //     let total = 0;
+    //     for(let price of prices){
+    //         total+=price;  
+    //     }
+    //     return total
+    // }
+    // console.log(calculateTotal(100,200,500,200))
+
+    // two parameters - rest
+
+    // function calculateTotal(customerName , ...prices){
+    //     let total = 0;
+    //     for(let price of prices){
+    //         total+=price;  
+    //     }
+    //     console.log("Customer Name is : ",customerName)
+    //     return total
+    // }
+    // let total=calculateTotal("sashi",100,200,500,200)
+    // console.log("Total : ",total)
+
+    //rest using reduce function
+
+    //function sumOfNumbers(...numbers){
+    //    return numbers.reduce((acc,currentvalue)=>acc+currentvalue,0)
+    //}
+    //console.log(sumOfNumbers(10,20,30))
+
+    //function behaviour
+        //return values
+    //     function validateLogin(username,password){
+    //         if (username==="user"&& password==="123"){
+    //         return true;
+    //     }
+    //     return false;
+    // }
+    // let result=validateLogin("user","123")
+    // if(result){
+    //     console.log("login successfully")
+    // }
+    // else{
+    //     console.log("invalid username or password")
+    // }
+
+    //scope-global scope
+
+    // let companayName=("TCS")
+    // function displaycompany(){
+    //     console.log(companayName)
+    // }
+    // displaycompany(
+    //     console.log(companayName)
+    // )
+    //local or function scope
+    // function calculateSalary=(){
+    //     let salary=50000
+    //     console.log("inner function",salary)
+
+    // }
+    // calculateSalary()
+    // console.log("outter function",salary)
+
+    //block scope
+
+    // let role="Admin"
+    // if(role==="Admin"){
+    //     let permission="full acess"
+    //     console.log(permission)
+    // }
+    // console.log(role)
+    // console.log(permission)
+
+
+    //hoisting==function declaration
+
+    // processOrder()
+    // function processOrder(){
+    //     console.log("order placed successfully")
+
+    // }
+    //function expression in hoisting
+
+    // processOrder()
+    // const processOrder=function(){
+    //     console.log("order processed")
+    // }
+
+    //SPECIAL FUNCTION --->IIFE
+
+    // (function(){
+    //     console.log("application started")
+    //     console.log("loding confirm")
+
+    // })();
+
+    //CALL BACK FUNCTION
+
+    // function processOrder(orderId,callback){
+    //     console.log("processing order",orderId)
+    //     callback()
+
+
+    // }
+    // function showMessage(){
+    //     console.log ("order completed successfully")
+
+    // }
+    // processOrder(5,showMessage)
+
+    //HIGHER ORDER FUNCTION
+
+    // function repestTask(task,times){
+    //     for(let i=0;i<times;i++){
+    //         task();
+
+    //     }
+    // }
+    // repestTask(()=>console.log("hello"),3)
+
+    //special function--higherorder function
+
+    // function createDiscount(discount){
+    // return function(price){
+    //     return price*discount/100
+
+    // }
+    // }
+    // let tenPercenteageDiscount=createDiscount(10);
+    // let discount=tenPercenteageDiscount(1000);
+    // console.log(discount)
+
+    //this function
+
+    // const user = { 
+    // name: "messi", 
+    // greet: function () { 
+    // console.log(this.name); 
+    // } 
+    // }; 
+    // user.greet();
+
+
+
+
+
+</script>
+</body>
+</html>

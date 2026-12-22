@@ -1,0 +1,139 @@
+tcm-yzqz-ekm
+
+Abhinand Nair
+11:32
+index.html
+     ↓
+root div
+     ↓
+main.jsx load
+     ↓
+ReactDOM.createRoot()
+     ↓
+render(App)
+     ↓
+App component execute
+     ↓
+Component tree create
+     ↓
+Virtual DOM create
+     ↓
+Compare changes
+     ↓
+Real DOM update
+
+components in React- Small reusable UI block
+example-simple webpage comataining header, profile section, footer
+
+why components?
+    code reuse 
+    easy maintainence
+    debug easy
+    teamwork easily done
+
+2 Types of components
+    Functional
+    Class
+
+functional component : using function funcName or using arrowfunction, using named export
+class Component: using class class keyword
+
+div -container
+<></>(fragments) : no extra node
+
+creating components 
+src - components folder - .jsx files
+
+7. Component lifecycle
+     i.) create
+     ii.) update
+     iii.) remove
+
+3 stages for lifecycle process
+     a)mounting - component creation and adding to the dom which will be displayed in the browser
+     b)updating - component is already in the screen when there is a state change, it is already updated in the screen
+     c)unmounting - component will be removed from the dom when the user moves or navigates to next page
+
+in class components we are using different functionalities for the above mentioned stages
+componentDidMount(){
+     console.log("Component mounted")
+}
+use cases of mounting: Api calling, data fetching, timer starting
+example of state updation: amazon-->button-->add to cart-->0-->+-->1
+     componentDidUpdate(){
+
+     }
+Use cases: UI updation or data updation
+
+componentWillUnmount(){}
+
+use cases: timer clearing,stop api callings, event listeners removal
+
+in fucntional components there will be no lifecycle methods instead it has hooks
+
+Internal Working:
+function app(){
+     return <p>Hello</p>
+}
+
+React.createElement()
+<App>
+     <Header/>
+     <UserInfo/>
+     <UserDetails/>
+     <Skills/>
+     <About/>
+     <Footer/>
+</App>
+
+concerted into tree like structure
+App
+ |
+ |---Header
+ |---UserInfo
+ |---UserDetails
+ |---Skills
+ |---About
+ |---Footer
+
+Props -- properties-passing properties from parent to child
+has four types:
+     a. Passing using props keywords - UserList-UserRole
+     b. default props -->loginpanel,loginstatus
+     c. without props keywords(destructuring) -->usersettings, notificationssettings
+     d. proptypes
+
+state - used for updating the component value
+jscounter- in js the state will not be updated in the browser
+counter- functional component
+counter-class component
+
+
+EVENT - It is a response to an action, functions are event handlers
+
+STYLING IN REACT -
+1.INLINE STYLING -- quick styling
+2.CSS STYLE SHEETS  -- traditional css
+3.CSS MODULES  -- scoped style
+4.STYLED COMPONENTS -- css inside javascript
+5.TAILWIND CSS -- utility first framework
+6.CONDITIONAL Styling -- dynamic ui changes
+
+HOOKS IN REACT
+
+special functions provided by react that allows functional components to use state,lifecycle method,side-effects. 
+Rule 1 : Only Call Hooks at the top level.
+Hooks cannot be called inside loops,conditions,nested function.
+
+Rule 2: Only call hooks from REACT functions.
+
+useState Hook - const [state,setState]=useState(initialValue)
+initialValue can be Boolean,Array,Object,String,Numerics.
+state - currentValue
+setState - function used to update value
+
+const [state,setState]=useState(0)
+const [state,setState]=useState([])
+const [state,setState]=useState({})
+const [state,setState]=useState("")
+const [state,setState]=useState(false)

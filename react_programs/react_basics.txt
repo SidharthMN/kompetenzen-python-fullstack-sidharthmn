@@ -1,0 +1,166 @@
+index.html
+     ↓
+root div
+     ↓
+main.jsx load
+     ↓
+ReactDOM.createRoot()
+     ↓
+render(App)
+     ↓
+App component execute
+     ↓
+Component tree create
+     ↓
+Virtual DOM create
+     ↓
+Compare changes
+     ↓
+Real DOM update
+
+Components in REACT:
+SMALL REUSABLE UI block.
+eg : 
+simple web page containing header , profile section , footer.
+
+why components?
+    code reuse
+    easy maintainance
+    debug easy
+    teamwork easy
+
+2 types of components
+    functional 
+    class
+
+functional component : using function or using arrow function
+class component : using class keyword
+
+div - container
+<> </> : no extra node
+
+Creating Components
+src - components folder - .jsx file
+
+1.jsx file use case 
+2. actual dom , virtual dom
+
+6.creating components
+1 7.component lifecycle
+     1.create
+     2.update
+     3.remove
+3 stages for lifecycle process
+     1.mounting -- component creation and adding to the dom which will be displayed in browser
+     2.updating 
+     3.unmounting
+
+IN class components we are using different functionalities for the above mentioned stages
+componentDidMount(){
+     console.log("component mounted")
+}
+
+use cases of mounting -- API Calling
+
+
+
+
+
+
+unmounting
+componentwillUnmount(){
+}
+use cases:timer clearing, to stop api Callings, event listners removal
+in functional components there will be no lifecycle methods instead we can
+use hooks
+
+
+Internal Working
+
+function App(){
+     retrn <p> Heloo </p>
+}
+React createElement()
+<App>
+     <Header/>
+     <UserInfo/>
+     <UserDetails/>
+     <Skills/>
+     <About/>
+     <Footer/>
+
+</App>
+
+converted into tree like structure
+
+App
+|
+|---Header
+|---UserInfo
+
+
+try out array and objects using spread operator
+
+3 TYPES OF DEPENDENCIES:
+
+1.Array dependency = runs only once
+useEffect(()=>{
+
+},[])
+
+2.Specific dependency - runs when variable changes
+
+useEffect(()=>{
+
+},[count])
+
+3.no dependency - runs on every render
+useEffect(()=>{
+
+})
+
+Hooks in React 
+
+useRef - for accessing dom elements , storing mutable values
+syntax => const refName=useRef(initial value)
+conditional rendering
+   app.jsx - root component
+   home.jsx - parent component
+   
+1.) If-else
+2.) Ternary Operator
+syntax - condition? true:false
+signle line coding
+3.) Logical And
+4.) Returning null - UI components not to be displayed
+use cases: hide error messages, hide notifications, hide login warnings, hide alerts 
+5.) Switch - compared to multiple if-else you can use switch which works once at a time
+     syntax - switch (exxpression){
+          case value1:
+          code to be executed
+     }
+           case value1:
+          code to be executed
+     }
+      case value1:
+          code to be executed
+     }
+
+list - students list,products list,task list 
+     []
+     2 functions
+     1. map -used to display or transform array eements
+     2. filterv - used to select el
+
+
+> List --> []
+     1.   Map
+     2. Filter
+     3. Sort
+
+>Forms --> to collect user input
+     1. Controlled component -->  data handling by react state
+     2. uncontrolled component --> useRef Hook
+
+     UseParam - used to access dynamic parameters passing through the url
+

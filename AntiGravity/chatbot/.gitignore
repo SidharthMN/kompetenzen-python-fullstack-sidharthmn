@@ -1,0 +1,15 @@
+# Secrets & local environment files
+.env
+n8n/.env
+*.local
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Node / temporary test artifacts
+node_modules/
+npm-debug.log*

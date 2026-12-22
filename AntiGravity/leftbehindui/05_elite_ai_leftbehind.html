@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite AI — LeftBehind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f9c015500cf7415e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E97FD',
+        'on-primary': '#192185',
+        'cream': '#FAF8F5',
+        'surface': '#FFFFFF',
+        'on-surface': '#3F414E',
+        'on-surface-muted': '#6B6D7C',
+        'slate-ink': '#3F414E',
+        'muted-slate': '#A1A4B2',
+        'border-subtle': '#E8E4DD',
+        'surface-tinted': '#F3F0EA',
+        'periwinkle': '#8E97FD',
+        'on-periwinkle': '#192185',
+        'periwinkle-container': '#ECEEFF',
+        'on-periwinkle-container': '#192185',
+        'sage-mint': '#6CB28E',
+        'on-sage-mint': '#002113',
+        'sage-container': '#E7F4ED',
+        'on-sage-container': '#003824',
+        'apricot': '#FFC97E',
+        'on-apricot': '#291800',
+        'apricot-container': '#FFF2DF',
+        'on-apricot-container': '#452B00',
+        'deep-midnight': '#03174C',
+        'on-deep-midnight': '#FFFFFF',
+        'midnight-surface': '#11255E',
+        'on-midnight-surface': '#DCE1FF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+        'nav-clearance': '88px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Lora"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'journal-title': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'journal-body': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-cream text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-cream flex flex-col pb-nav-clearance">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between gap-gutter-md">
+      <div>
+        <p class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">On-Device Intelligence</p>
+        <h1 class="font-headline text-display-lg-mobile text-slate-ink" data-design-text-token="display-lg-mobile">Elite AI</h1>
+      </div>
+      <span class="rounded-full bg-apricot text-on-apricot px-3.5 py-1.5 font-label text-label-md" data-design-text-token="label-md">Elite Tier</span>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+      <!-- Plan Tier Status Card -->
+      <article class="rounded-card bg-surface border border-border-subtle p-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-full bg-periwinkle-container text-on-periwinkle-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-headline-sm text-slate-ink" data-design-text-token="headline-sm">LeftBehind Elite · Active</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Unlimited routines, photo verify &amp; offline AI</p>
+          </div>
+        </div>
+        <span class="rounded-full bg-sage-container text-on-sage-container px-2.5 py-1 font-label text-label-sm">Local</span>
+      </article>
+
+      <!-- Quick Prompt Chips -->
+      <section aria-label="Quick prompts" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-slate-ink" data-design-text-token="headline-sm">Quick prompts</h2>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" onclick="askElite(&#39;Check out reminder&#39;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="rounded-full bg-surface border border-border-subtle text-on-surface px-4 py-2 font-label text-label-md hover:bg-periwinkle-container hover:text-on-periwinkle-container transition-colors duration-state-change">
+            Check out reminder
+          </button>
+          <button type="button" onclick="askElite(&#39;Auto reminder&#39;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="rounded-full bg-surface border border-border-subtle text-on-surface px-4 py-2 font-label text-label-md hover:bg-periwinkle-container hover:text-on-periwinkle-container transition-colors duration-state-change">
+            Auto reminder
+          </button>
+          <button type="button" onclick="askElite(&#39;Quick safety checks&#39;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="rounded-full bg-surface border border-border-subtle text-on-surface px-4 py-2 font-label text-label-md hover:bg-periwinkle-container hover:text-on-periwinkle-container transition-colors duration-state-change">
+            Quick safety checks
+          </button>
+        </div>
+      </section>
+
+      <!-- AI Chat & AI Reasoning Thread (Kokonut UI pattern) -->
+      <section aria-label="AI Chat and Reasoning" class="rounded-card bg-surface border border-border-subtle p-gutter-xl flex flex-col gap-gutter-md">
+        <div id="elite-feed" class="flex flex-col gap-gutter-md">
+          <!-- User Message Bubble -->
+          <div class="self-end rounded-md rounded-br-sm bg-periwinkle-container px-4 py-2.5 max-w-[85%]">
+            <p class="font-body text-body-md text-on-periwinkle-container text-balance" data-design-text-token="body-md">
+              Set up a smart departure check for @House Keys and @Leaving Home
+            </p>
+          </div>
+
+          <!-- AI Reasoning Collapsible Chain -->
+          <div class="rounded-md bg-cream border border-border-subtle p-gutter-md flex flex-col gap-gutter-sm">
+            <button type="button" onclick="toggleReasoning(&#39;reasoning-1&#39;, this)" aria-expanded="true" class="w-full flex items-center justify-between gap-gutter-sm text-left">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-on-periwinkle-container" aria-hidden="true">psychology</span>
+                <span data-design-text-token="label-md">Thought for 4s</span>
+              </span>
+              <span class="reasoning-chevron material-symbols-outlined text-body-lg text-on-surface-muted transition-transform duration-state-change" aria-hidden="true">expand_less</span>
+            </button>
+
+            <ol id="reasoning-1" class="flex flex-col gap-gutter-xs pl-2 border-l-2 border-periwinkle">
+              <li class="flex items-start gap-2 pl-2">
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted pt-0.5" aria-hidden="true">search</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Checked Home_5G_WiFi anchor &amp; 35 m geofence</span>
+              </li>
+              <li class="flex items-start gap-2 pl-2">
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted pt-0.5" aria-hidden="true">menu_book</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Read House Keys (8:30 AM) &amp; Leaving Home (2 checks)</span>
+              </li>
+              <li class="flex items-start gap-2 pl-2">
+                <span class="material-symbols-outlined text-body-md text-on-sage-container pt-0.5" aria-hidden="true">lightbulb</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Linked Wi-Fi disconnect trigger with 5 min grace</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Assistant Reply -->
+          <div class="rounded-md bg-sage-container p-gutter-lg flex flex-col gap-gutter-xs">
+            <p class="font-label text-label-md text-on-sage-container" data-design-text-token="label-md">LeftBehind Assistant</p>
+            <p class="font-body text-body-md text-on-sage-container text-pretty" data-design-text-token="body-md">
+              Linked your 8:30 AM House Keys check with the Leaving Home routine. You&#39;ll get a calm nudge only if you leave Home_5G_WiFi without marking them verified.
+            </p>
+          </div>
+        </div>
+
+        <!-- AI Composer (Kokonut UI pattern: context tokens + prompt + model/effort controls) -->
+        <form onsubmit="event.preventDefault(); submitEliteInput();" class="rounded-md bg-cream border border-border-subtle p-gutter-md flex flex-col gap-gutter-sm">
+          <!-- Context Chips Showing What Model Will Read -->
+          <div id="composer-context" class="flex flex-wrap items-center gap-1.5">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Reading:</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-periwinkle-container text-on-periwinkle-container px-2.5 py-0.5 font-label text-label-sm">
+              <span>@House Keys</span>
+              <button type="button" onclick="this.parentElement.remove()" aria-label="Remove House Keys context" class="inline-flex items-center">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+              </button>
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-periwinkle-container text-on-periwinkle-container px-2.5 py-0.5 font-label text-label-sm">
+              <span>@Leaving Home</span>
+              <button type="button" onclick="this.parentElement.remove()" aria-label="Remove Leaving Home context" class="inline-flex items-center">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+              </button>
+            </span>
+          </div>
+
+          <textarea id="elite-input" rows="2" placeholder="Ask Elite AI or type @ to attach a Thing or Routine..." aria-label="Ask Elite AI" class="w-full resize-none border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0"></textarea>
+
+          <!-- Composer Footer Toolbar -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border-subtle">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="addContextChip(&#39;@Work Badge&#39;)" class="inline-flex items-center gap-1 rounded-full bg-surface border border-border-subtle px-2.5 py-1 font-label text-label-sm text-on-surface hover:bg-surface-tinted">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">alternate_email</span>
+                <span>Context</span>
+              </button>
+              <button type="button" onclick="cycleEffort(this)" class="inline-flex items-center gap-1 rounded-full bg-surface border border-border-subtle px-2.5 py-1 font-label text-label-sm text-on-surface hover:bg-surface-tinted">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">tune</span>
+                <span>Medium</span>
+              </button>
+            </div>
+            <button type="submit" aria-label="Send prompt" class="inline-flex items-center justify-center gap-1 rounded-full bg-periwinkle text-on-periwinkle px-3.5 py-1.5 font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">Send</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Persistent 5-Tab Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface border-t border-border-subtle px-2 py-2 z-40">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../today/Today.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+            <span class="px-3.5 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+          </a>
+        </li>
+        <li>
+          <a href="../map/Map.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+            <span class="px-3.5 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+          </a>
+        </li>
+        <li>
+          <a href="../journal/Journal.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+            <span class="px-3.5 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Journal</span>
+          </a>
+        </li>
+        <li>
+          <a href="../chat/Chat.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+            <span class="px-3.5 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat_bubble_outline</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Chat</span>
+          </a>
+        </li>
+        <li>
+          <a href="../elite/Elite.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-on-periwinkle-container">
+            <span class="px-3.5 py-1 rounded-full bg-periwinkle-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Elite</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    const replies = {
+      'Check out reminder': 'Drafted a check-out reminder for 8:25 AM linked to Home_5G_WiFi disconnect: House Keys, Work Badge, and Sony XM5.',
+      'Auto reminder': 'Enabled automatic Wi-Fi + geofence triggers so you are alerted only when leaving your 35 m home zone.',
+      'Quick safety checks': 'Added "Turn off gas", "Close door", and "Unplug iron" to your Leaving Home checklist.'
+    };
+
+    function toggleReasoning(id, btn) {
+      const list = document.getElementById(id);
+      const isHidden = list.hidden;
+      list.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', String(isHidden));
+      const chev = btn.querySelector('.reasoning-chevron');
+      if (chev) chev.textContent = isHidden ? 'expand_less' : 'expand_more';
+    }
+
+    function addContextChip(label) {
+      const bar = document.getElementById('composer-context');
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center gap-1 rounded-full bg-periwinkle-container text-on-periwinkle-container px-2.5 py-0.5 font-label text-label-sm';
+      chip.innerHTML = `<span></span><button type="button" onclick="this.parentElement.remove()" aria-label="Remove context" class="inline-flex items-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span></button>`;
+      chip.querySelector('span').textContent = label;
+      bar.appendChild(chip);
+    }
+
+    function cycleEffort(btn) {
+      const label = btn.querySelector('span:last-child');
+      const levels = ['Low', 'Medium', 'High'];
+      const next = (levels.indexOf(label.textContent) + 1) % levels.length;
+      label.textContent = levels[next];
+    }
+
+    function askElite(prompt) {
+      const feed = document.getElementById('elite-feed');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'self-end rounded-md rounded-br-sm bg-periwinkle-container px-4 py-2.5 max-w-[85%]';
+      userMsg.innerHTML = `<p class="font-body text-body-md text-on-periwinkle-container"></p>`;
+      userMsg.querySelector('p').textContent = prompt;
+      feed.appendChild(userMsg);
+
+      const reasoning = document.createElement('div');
+      reasoning.className = 'rounded-md bg-cream border border-border-subtle p-gutter-md flex items-center gap-1.5 font-label text-label-md text-on-surface';
+      reasoning.innerHTML = `<span class="material-symbols-outlined text-body-lg text-on-periwinkle-container" aria-hidden="true">psychology</span><span>Thought for 2s · Read local context</span>`;
+      feed.appendChild(reasoning);
+
+      const botMsg = document.createElement('div');
+      botMsg.className = 'rounded-md bg-sage-container p-gutter-lg max-w-[92%]';
+      botMsg.innerHTML = `<p class="font-body text-body-md text-on-sage-container"></p>`;
+      botMsg.querySelector('p').textContent = replies[prompt] || 'Configured offline rule based on your active context.';
+      feed.appendChild(botMsg);
+    }
+
+    function submitEliteInput() {
+      const input = document.getElementById('elite-input');
+      const val = input.value.trim();
+      if (!val) return;
+      askElite(val);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>

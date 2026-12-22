@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // var employeeName="Sidharth";
+        // let employeeRole="Developer";
+        // const employeeID=123;
+        // console.log("Employee Name is : ",employeeName);
+        // console.log("Employee Role is : ",employeeRole);
+        // console.log("Employee ID is : ",employeeID);
+
+        // Redeclaration - Only var allows redeclaration
+
+        // var department="Development";
+        // var department="Operations";
+        // console.log("Department is : ",department)
+
+        //Reassigning - const cannot be reassigned
+
+        // let orderStatus="pending";
+        // console.log("Initial Status : ",orderStatus);
+
+        // orderStatus="confirmed";
+        // console.log("Updated Status : ",orderStatus);
+
+        // orderStatus="shipped";
+        // console.log("Current Status : ",orderStatus);
+
+        //Hoisting - only var can do it
+        // console.log("Product Price : ",productPrize);
+        // var productPrize=23000;
+        // console.log("Product Price : ",productPrize);
+
+       
+        //scope of a variable
+        var orderId="4e12t5"; 
+        if (true){
+            var customerName="Abhinand"; 
+            let deliveryArea="Thirumala";
+            const deliveryCharge=70;
+            console.log("Inside Block:");
+            console.log(orderId);
+            console.log(customerName);
+            console.log(deliveryArea);
+            console.log(deliveryCharge);
+        }
+        console.log("Outside Block:");
+        console.log(orderId);
+        console.log(customerName);
+        console.log(deliveryArea);
+        console.log(deliveryCharge);
+
+
+        
+    </script>
+</body>
+</html>

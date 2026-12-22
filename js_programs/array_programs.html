@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array</title>
+</head>
+<body>
+    <script>
+        // //1. CREATING ARRAY USING ARRAY LITERAL
+        // var userNames = ["Abhinand","Abhimanyu","Blessin","Shajan","Sidharth"];
+        // console.log(userNames);
+        // console.log(userNames[0]);
+        // console.log(userNames[1]);
+        // console.log(userNames[2]);
+        // console.log(userNames[3]);
+        // console.log(userNames[4]);
+
+        // //Array Constructor
+        // let employeeIds = new Array(1,4,3,2);
+        // console.log(employeeIds.length)
+        // console.log(employeeIds)
+
+        // // adding elements into empty list
+
+        // let cart = [];
+        // cart[0] = "Laptop";
+        // cart.push("Mouse");
+        // cart.push("Keyboard");
+        // cart.push("Headphone");
+        // console.log(cart);
+
+        // // Accessing array elements
+
+        // let students =  ["Abhinand","Abhimanyu","Blessin","Shajan","Sidharth"];
+        // console.log(students[students.length-1])
+
+        //Array Methods
+        //push - add element to the end
+        //pop - remove element at the end
+        //unshift- add elements to the beginning
+        //shift- remove elements to the beginning
+
+        // let cart = ["Laptop","Mouse","Keyboard"];
+        // cart.push("Speaker");
+        // console.log(cart);
+        // cart.pop();
+        // console.log(cart);
+        // cart.unshift("Key-Board");
+        // console.log(cart);
+        // cart.shift();
+        // console.log(cart);
+
+        // let tickets=["100","101","102"];
+        // let processed = tickets.shift();
+        // console.log(processed);
+        // console.log(tickets);
+        // tickets.unshift("103");
+        // console.log(tickets);
+        
+        // //splice(index,how many to remove,element to add)
+        // tickets.splice(2,0,"106")
+        // console.log(tickets)
+        // tickets.splice(2,1,"106")
+        // console.log(tickets)
+
+        // tickets.map()
+
+        //map.filter,reduce
+
+        //map
+
+        // let prices=[34,36,20,90];
+        // let discountedPrices = prices.map(price=>price*0.5);
+        // console.log(prices);
+        // console.log(discountedPrices);
+
+        // //filter - only satistactory function will be retrieved
+
+        // let marks = [30,45,50,20,40]
+        // let passed = marks.filter(mark => mark>=40);
+        // console.log("Marks of Everyone : ",marks);
+        // console.log("Passed : ",passed)
+
+        // //reduce
+        // let prices=[34,36,20,90];
+        // let total = prices.reduce((sum,price)=>sum+price,0);
+        // console.log("Total : ",total)
+
+        //for each
+
+        let products = ["laptop","mouse","keyboard"];
+        products.forEach((product,index) => {
+            console.log(index+1,product);
+        });
+
+        let employees = [
+            {id : 101, name:"Abhinand"},
+            {id : 102, name:"Rakesh"},
+            {id : 103, name:"Sidharth"},
+        ]
+        let employee =employees.find(emp=>emp.id===108);
+        console.log(employee)
+
+        let data=employees.findIndex(emp=>emp.id===102);
+        console.log(data);
+
+
+    </script>
+</body>
+</html>

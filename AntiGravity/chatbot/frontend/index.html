@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="AetherChat — Modern AI Conversational Assistant powered by Google Gemini and n8n.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://* http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*;">
+  <title>AetherChat — AI Conversational Assistant</title>
+
+  <!-- Theme Boot (Zero-FOUC, CSP-safe external script) -->
+  <script src="./js/theme-init.js"></script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Highlight.js (GitHub Dark for code blocks) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" rel="stylesheet">
+
+  <!-- Application Styles -->
+  <link href="./css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- ======================================================================= -->
+  <!-- AUTHENTICATION VIEW                                                     -->
+  <!-- ======================================================================= -->
+  <section id="auth-view" class="auth-shell d-none" aria-label="Authentication">
+    <div class="auth-card card shadow-sm border">
+      <div class="card-body p-4 p-sm-5">
+        <div class="text-center mb-4">
+          <div class="brand-badge mx-auto mb-3" aria-hidden="true">
+            <i class="bi bi-stars"></i>
+          </div>
+          <h1 class="h4 fw-bold mb-1">AetherChat</h1>
+          <p class="text-secondary small mb-0">Intelligent, persistent AI conversations</p>
+        </div>
+
+        <ul class="nav nav-pills nav-fill mb-4 bg-body-tertiary p-1 rounded-3" id="auth-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-medium" id="tab-login-btn" type="button" role="tab" aria-selected="true" data-auth-mode="login">Sign In</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link fw-medium" id="tab-signup-btn" type="button" role="tab" aria-selected="false" data-auth-mode="signup">Create Account</button>
+          </li>
+        </ul>
+
+        <div id="auth-alert" class="alert d-none small py-2 px-3" role="alert"></div>
+
+        <form id="auth-form" novalidate>
+          <div id="auth-name-group" class="mb-3 d-none">
+            <label for="auth-display-name" class="form-label small fw-medium">Display Name</label>
+            <input type="text" class="form-control" id="auth-display-name" placeholder="e.g., Maya Lin" maxlength="60" autocomplete="name">
+          </div>
+
+          <div class="mb-3">
+            <label for="auth-email" class="form-label small fw-medium">Email Address</label>
+            <input type="email" class="form-control" id="auth-email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="mb-3">
+            <label for="auth-password" class="form-label small fw-medium">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="auth-password" placeholder="Minimum 8 characters" minlength="8" required autocomplete="current-password">
+              <button class="btn btn-outline-secondary" type="button" id="toggle-password-btn" aria-label="Toggle password visibility">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div id="password-hint" class="form-text small d-none">Use at least 8 characters with letters and numbers.</div>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary w-100 py-2 fw-medium mt-2">
+            <span class="btn-label">Sign In</span>
+            <span class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+          </button>
+
+          <div class="text-center text-secondary x-small my-2">or</div>
+
+          <button type="button" id="guest-login-btn" class="btn btn-outline-secondary w-100 py-2 fw-medium">
+            <i class="bi bi-person-check me-1"></i>Continue as Guest
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- WORKSPACE VIEW                                                          -->
+  <!-- ======================================================================= -->
+  <div id="workspace-view" class="workspace-shell d-none">
+    <!-- Responsive Sidebar (Persistent >=992px, Offcanvas <992px) -->
+    <aside id="sidebar-drawer" class="offcanvas-lg offcanvas-start app-sidebar border-end" tabindex="-1" aria-label="Conversation History">
+      <div class="sidebar-header d-flex align-items-center justify-content-between p-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+          <div class="brand-badge-sm" aria-hidden="true">
+            <i class="bi bi-stars"></i>
+          </div>
+          <span class="fw-semibold tracking-tight">AetherChat</span>
+        </div>
+        <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar-drawer" aria-label="Close sidebar"></button>
+      </div>
+
+      <div class="p-3 pb-2 d-grid gap-2">
+        <button type="button" id="new-chat-btn" class="btn btn-primary d-flex align-items-center justify-content-center gap-2 fw-medium">
+          <i class="bi bi-plus-lg"></i>
+          <span>New Chat</span>
+        </button>
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-transparent border-end-0 text-secondary">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="search" id="sidebar-search-input" class="form-control border-start-0 ps-0" placeholder="Filter chats..." aria-label="Filter conversations">
+        </div>
+      </div>
+
+      <div id="conversation-list-wrap" class="sidebar-scroll flex-grow-1 px-2 py-1">
+        <div id="conversation-list" class="d-flex flex-column gap-1" role="list"></div>
+        <div id="conversation-empty" class="text-center text-secondary small py-4 px-3 d-none">
+          No conversations yet. Start a new chat below!
+        </div>
+        <div id="conversation-loading" class="px-2 py-2 d-none" aria-hidden="true">
+          <div class="placeholder-glow d-flex flex-column gap-2">
+            <span class="placeholder col-10 rounded py-2"></span>
+            <span class="placeholder col-8 rounded py-2"></span>
+            <span class="placeholder col-11 rounded py-2"></span>
+          </div>
+        </div>
+        <div class="d-grid px-1 py-2">
+          <button type="button" id="load-more-convs-btn" class="btn btn-sm btn-outline-secondary d-none">Load more</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer border-top p-2">
+        <div class="d-flex align-items-center justify-content-between gap-2 p-2 rounded-3 user-pill">
+          <button type="button" id="open-settings-btn" class="btn btn-link text-decoration-none text-body p-0 d-flex align-items-center gap-2 text-start flex-grow-1 min-w-0" aria-label="Open settings">
+            <span id="sidebar-user-avatar" class="avatar-circle flex-shrink-0">U</span>
+            <span class="min-w-0">
+              <span id="sidebar-user-name" class="d-block small fw-semibold text-truncate">User</span>
+              <span class="d-block text-secondary x-small">Settings &amp; Profile</span>
+            </span>
+          </button>
+          <button type="button" id="logout-btn" class="btn btn-sm btn-icon text-secondary" title="Sign Out" aria-label="Sign Out">
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <div class="main-panel d-flex flex-column flex-grow-1 min-w-0">
+      <!-- Top Navbar -->
+      <nav class="top-navbar d-flex align-items-center justify-content-between px-3 py-2 border-bottom" aria-label="Chat Controls">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button class="btn btn-sm btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-drawer" aria-controls="sidebar-drawer" aria-label="Open conversation sidebar">
+            <i class="bi bi-layout-sidebar"></i>
+          </button>
+          <button class="btn btn-sm btn-icon d-none d-lg-inline-flex" type="button" id="toggle-sidebar-btn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar"></i>
+          </button>
+          <h2 id="active-chat-title" class="h6 mb-0 fw-semibold text-truncate">New Conversation</h2>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span id="active-model-badge" class="badge rounded-pill model-pill fw-medium">
+            <i class="bi bi-cpu me-1"></i>Gemini 2.5 Flash
+          </span>
+          <button type="button" id="quick-theme-btn" class="btn btn-sm btn-icon" title="Switch Theme" aria-label="Switch Light or Dark Theme">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Scrollable Conversation Viewport -->
+      <main id="chat-viewport" class="chat-viewport flex-grow-1 overflow-y-auto" aria-live="polite">
+        <div class="chat-inner mx-auto px-3 px-md-4 py-4">
+          <!-- Load Older Messages Pagination -->
+          <div id="load-older-msgs-wrap" class="text-center mb-3 d-none">
+            <button type="button" id="load-older-msgs-btn" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+              <i class="bi bi-arrow-up me-1"></i>Load older messages
+            </button>
+          </div>
+
+          <!-- Welcome Screen (when activeConversationId === null) -->
+          <div id="welcome-screen" class="welcome-screen py-4 py-md-5">
+            <div class="text-center mb-4 pb-2">
+              <div class="brand-badge mx-auto mb-3" aria-hidden="true">
+                <i class="bi bi-stars"></i>
+              </div>
+              <h1 class="h3 fw-bold mb-2">How can I help you today?</h1>
+              <p class="text-secondary mb-0">Ask questions, write and debug code, brainstorm ideas, or analyze complex topics.</p>
+            </div>
+
+            <div class="row g-3 mt-2" id="suggested-prompts-grid">
+              <div class="col-12 col-md-6">
+                <button type="button" class="card prompt-card w-100 h-100 text-start p-3 border" data-prompt="Explain how n8n webhooks connect a static JavaScript frontend to Google Gemini securely.">
+                  <div class="d-flex align-items-start gap-3">
+                    <span class="prompt-icon text-primary"><i class="bi bi-diagram-2"></i></span>
+                    <div>
+                      <div class="fw-semibold small mb-1">Workflow Architecture</div>
+                      <div class="text-secondary x-small">Explain how n8n webhooks connect a frontend to Gemini.</div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+              <div class="col-12 col-md-6">
+                <button type="button" class="card prompt-card w-100 h-100 text-start p-3 border" data-prompt="Write a clean JavaScript ES6+ debounced search function with AbortController support.">
+                  <div class="d-flex align-items-start gap-3">
+                    <span class="prompt-icon text-success"><i class="bi bi-code-slash"></i></span>
+                    <div>
+                      <div class="fw-semibold small mb-1">Write Clean Code</div>
+                      <div class="text-secondary x-small">Create a debounced ES6+ search helper with AbortController.</div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+              <div class="col-12 col-md-6">
+                <button type="button" class="card prompt-card w-100 h-100 text-start p-3 border" data-prompt="Help me draft a concise, polite project status update email highlighting a 2-day API delay and mitigation plan.">
+                  <div class="d-flex align-items-start gap-3">
+                    <span class="prompt-icon text-warning"><i class="bi bi-envelope-paper"></i></span>
+                    <div>
+                      <div class="fw-semibold small mb-1">Draft Communication</div>
+                      <div class="text-secondary x-small">Write a clear stakeholder update email with mitigation steps.</div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+              <div class="col-12 col-md-6">
+                <button type="button" class="card prompt-card w-100 h-100 text-start p-3 border" data-prompt="Compare REST webhooks vs. Server-Sent Events (SSE) for AI chat applications in a structured Markdown table.">
+                  <div class="d-flex align-items-start gap-3">
+                    <span class="prompt-icon text-info"><i class="bi bi-diagram-3"></i></span>
+                    <div>
+                      <div class="fw-semibold small mb-1">System Architecture</div>
+                      <div class="text-secondary x-small">Compare REST webhooks vs. SSE in a structured table.</div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Message Thread -->
+          <div id="message-thread" class="d-flex flex-column gap-4 d-none"></div>
+
+          <!-- Inline Error Banner -->
+          <div id="chat-error-banner" class="alert alert-danger d-flex align-items-center justify-content-between gap-3 mt-3 d-none" role="alert">
+            <div class="d-flex align-items-center gap-2 small">
+              <i class="bi bi-exclamation-circle-fill flex-shrink-0"></i>
+              <span id="chat-error-text">An error occurred.</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" id="use-preview-fallback-btn" class="btn btn-sm btn-outline-danger d-none">Use Offline Preview</button>
+              <button type="button" id="retry-last-btn" class="btn btn-sm btn-danger">Retry</button>
+              <button type="button" id="dismiss-error-btn" class="btn-close btn-sm" aria-label="Dismiss error"></button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Message Composer -->
+      <footer class="composer-shell border-top px-3 px-md-4 py-3">
+        <div class="chat-inner mx-auto">
+          <form id="composer-form" class="composer-box border rounded-4 p-2 d-flex align-items-end gap-2 shadow-sm">
+            <textarea id="message-input" class="form-control border-0 bg-transparent shadow-none composer-textarea" rows="1" maxlength="8000" placeholder="Message AetherChat... (Enter to send, Shift+Enter for new line)" aria-label="Message input"></textarea>
+            <span id="char-counter" class="text-secondary x-small align-self-center px-1 d-none">0/8000</span>
+            <button type="submit" id="send-btn" class="btn btn-primary rounded-3 send-btn flex-shrink-0" disabled aria-label="Send message">
+              <i class="bi bi-arrow-up"></i>
+            </button>
+          </form>
+          <div class="text-center text-secondary x-small mt-2">
+            AI responses may contain inaccuracies. Verify critical information.
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODALS                                                                  -->
+  <!-- ======================================================================= -->
+  <!-- Settings Modal -->
+  <div class="modal fade" id="settings-modal" tabindex="-1" aria-labelledby="settings-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold" id="settings-modal-label"><i class="bi bi-gear me-2"></i>Settings</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-tabs mb-3" id="settings-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-general-btn" data-bs-toggle="tab" data-bs-target="#pane-general" type="button" role="tab">Appearance</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-profile-btn" data-bs-toggle="tab" data-bs-target="#pane-profile" type="button" role="tab">Profile</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-data-btn" data-bs-toggle="tab" data-bs-target="#pane-data" type="button" role="tab">Data &amp; Account</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-about-btn" data-bs-toggle="tab" data-bs-target="#pane-about" type="button" role="tab">Backend &amp; Info</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Appearance -->
+            <div class="tab-pane fade show active" id="pane-general" role="tabpanel">
+              <label class="form-label fw-medium small">Theme Preference</label>
+              <div class="d-flex flex-wrap gap-2">
+                <input type="radio" class="btn-check" name="theme-option" id="theme-light" value="light" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="theme-light"><i class="bi bi-sun me-1"></i>Light</label>
+
+                <input type="radio" class="btn-check" name="theme-option" id="theme-dark" value="dark" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="theme-dark"><i class="bi bi-moon-stars me-1"></i>Dark</label>
+
+                <input type="radio" class="btn-check" name="theme-option" id="theme-system" value="system" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="theme-system"><i class="bi bi-laptop me-1"></i>System</label>
+              </div>
+              <p class="text-secondary x-small mt-2 mb-0">Theme preference is saved locally in your browser.</p>
+            </div>
+
+            <!-- Profile -->
+            <div class="tab-pane fade" id="pane-profile" role="tabpanel">
+              <form id="profile-form">
+                <div class="mb-3">
+                  <label for="settings-email" class="form-label small fw-medium">Email</label>
+                  <input type="email" id="settings-email" class="form-control" readonly disabled>
+                </div>
+                <div class="mb-3">
+                  <label for="settings-display-name" class="form-label small fw-medium">Display Name</label>
+                  <input type="text" id="settings-display-name" class="form-control" minlength="1" maxlength="60" required>
+                </div>
+                <button type="submit" id="save-profile-btn" class="btn btn-primary btn-sm px-3">Save Profile</button>
+              </form>
+            </div>
+
+            <!-- Data & Account -->
+            <div class="tab-pane fade" id="pane-data" role="tabpanel">
+              <div class="d-flex flex-column gap-3">
+                <div class="p-3 border rounded-3 d-flex align-items-center justify-content-between gap-3">
+                  <div>
+                    <div class="fw-semibold small">Clear Conversation History</div>
+                    <div class="text-secondary x-small">Permanently delete all your saved conversations and messages.</div>
+                  </div>
+                  <button type="button" id="clear-history-btn" class="btn btn-outline-danger btn-sm flex-shrink-0">Clear All</button>
+                </div>
+                <div class="p-3 border border-danger-subtle rounded-3 d-flex align-items-center justify-content-between gap-3">
+                  <div>
+                    <div class="fw-semibold small text-danger">Delete Account</div>
+                    <div class="text-secondary x-small">Permanently delete your local account, profile, preferences, and all chat history.</div>
+                  </div>
+                  <button type="button" id="delete-account-btn" class="btn btn-danger btn-sm flex-shrink-0">Delete Account</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Backend & Info -->
+            <div class="tab-pane fade" id="pane-about" role="tabpanel">
+              <form id="backend-settings-form" class="mb-3 pb-3 border-bottom">
+                <div class="mb-2">
+                  <label for="settings-n8n-url" class="form-label small fw-medium">n8n Chat Webhook URL</label>
+                  <input type="url" id="settings-n8n-url" class="form-control form-control-sm" placeholder="http://localhost:5678/webhook/a2619544-e003-4001-b0a9-0d95f8c4a903" required>
+                  <div class="form-text x-small">Use <code>/webhook/...</code> when the n8n workflow is <strong>Active</strong>, or <code>/webhook-test/...</code> while clicking <strong>Listen for test event</strong> in n8n.</div>
+                </div>
+                <div class="mb-2">
+                  <label for="settings-n8n-method" class="form-label small fw-medium">Webhook HTTP Method</label>
+                  <select id="settings-n8n-method" class="form-select form-select-sm">
+                    <option value="POST">POST (Recommended — JSON body)</option>
+                    <option value="GET">GET (Query parameters)</option>
+                  </select>
+                </div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="settings-offline-preview">
+                  <label class="form-check-label small" for="settings-offline-preview">Offline UI Preview Mode (simulate AI replies without n8n)</label>
+                </div>
+                <button type="submit" class="btn btn-outline-primary btn-sm">Save Connection Settings</button>
+              </form>
+
+              <dl class="row small mb-0">
+                <dt class="col-sm-4 text-secondary">Application</dt>
+                <dd class="col-sm-8">AetherChat — AI Conversational Assistant</dd>
+                <dt class="col-sm-4 text-secondary">Version</dt>
+                <dd class="col-sm-8">v1.0.0 (MVP)</dd>
+                <dt class="col-sm-4 text-secondary">AI Model</dt>
+                <dd class="col-sm-8">Google Gemini 2.5 Flash (<code>gemini-2.5-flash</code>)</dd>
+                <dt class="col-sm-4 text-secondary">Context Window</dt>
+                <dd class="col-sm-8">Last 20 active turns (up to 12,000 input tokens; max 4,096 output tokens)</dd>
+                <dt class="col-sm-4 text-secondary">Architecture</dt>
+                <dd class="col-sm-8">Vanilla ES6+ / Bootstrap 5 + LocalStorage + n8n Webhooks + Google Gemini</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Conversation Modal -->
+  <div class="modal fade" id="rename-modal" tabindex="-1" aria-labelledby="rename-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="rename-form">
+          <div class="modal-header">
+            <h5 class="modal-title fw-semibold" id="rename-modal-label">Rename Conversation</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <label for="rename-title-input" class="form-label small fw-medium">Conversation Title</label>
+            <input type="text" id="rename-title-input" class="form-control" minlength="1" maxlength="100" required>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save Title</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Confirmation Modal -->
+  <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold" id="confirm-modal-title">Confirm Action</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-modal-message" class="small mb-0"></p>
+          <div id="confirm-keyword-wrap" class="mt-3 d-none">
+            <label for="confirm-keyword-input" class="form-label small fw-medium">Type <code id="confirm-keyword-label">DELETE</code> to confirm:</label>
+            <input type="text" id="confirm-keyword-input" class="form-control form-control-sm" autocomplete="off">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="confirm-modal-submit" class="btn btn-danger btn-sm">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+  <!-- Vendor Libraries (Utility / Bootstrap — No UI Framework) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <!-- Application ES6+ Modules -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

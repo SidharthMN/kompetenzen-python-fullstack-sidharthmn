@@ -1,0 +1,106 @@
+{
+    "createTime":  "2026-12-15T15:35:52.604155Z",
+    "dataBoundary":  "CONSUMER_3P",
+    "designTheme":  {
+
+                    },
+    "metadata":  {
+                     "userRole":  "OWNER"
+                 },
+    "name":  "projects/138581135228193955",
+    "origin":  "WEB",
+    "projectType":  "DESIGN_V2",
+    "screenInstances":  [
+                            {
+                                "height":  1440,
+                                "id":  "node_16983131731845198307",
+                                "label":  "LeftBehind — Design System",
+                                "sourceAsset":  "assets/canvas_node_node_16983131731845198307",
+                                "type":  "DESIGN_SYSTEM_INSTANCE",
+                                "width":  960
+                            },
+                            {
+                                "height":  920,
+                                "id":  "node_15569556705515514824",
+                                "label":  "Today — LeftBehind",
+                                "sourceScreen":  "projects/138581135228193955/screens/node_15569556705515514824",
+                                "type":  "SCREEN_INSTANCE",
+                                "width":  390,
+                                "x":  1060
+                            },
+                            {
+                                "height":  1139,
+                                "id":  "node_18387362943073989948",
+                                "label":  "Map \u0026 Devices — LeftBehind",
+                                "sourceScreen":  "projects/138581135228193955/screens/node_18387362943073989948",
+                                "type":  "SCREEN_INSTANCE",
+                                "width":  390,
+                                "x":  1550
+                            },
+                            {
+                                "height":  1204,
+                                "id":  "node_6439593881074170742",
+                                "label":  "Journal — LeftBehind",
+                                "sourceScreen":  "projects/138581135228193955/screens/node_6439593881074170742",
+                                "type":  "SCREEN_INSTANCE",
+                                "width":  390,
+                                "x":  2040
+                            },
+                            {
+                                "height":  884,
+                                "id":  "node_6439593881074167946",
+                                "label":  "Chat — LeftBehind",
+                                "sourceScreen":  "projects/138581135228193955/screens/node_6439593881074167946",
+                                "type":  "SCREEN_INSTANCE",
+                                "width":  390,
+                                "x":  2528,
+                                "y":  18
+                            },
+                            {
+                                "height":  1040,
+                                "id":  "node_5099877873358315069",
+                                "label":  "Elite AI — LeftBehind",
+                                "sourceScreen":  "projects/138581135228193955/screens/node_5099877873358315069",
+                                "type":  "SCREEN_INSTANCE",
+                                "width":  390,
+                                "x":  3020
+                            },
+                            {
+                                "height":  884,
+                                "id":  "node_1537111360539315840",
+                                "label":  "Add Thing Wizard — LeftBehind",
+                                "sourceScreen":  "projects/138581135228193955/screens/node_1537111360539315840",
+                                "type":  "SCREEN_INSTANCE",
+                                "width":  390,
+                                "x":  3510
+                            },
+                            {
+                                "height":  884,
+                                "id":  "node_11701109276211529164",
+                                "label":  "Thing Detail — LeftBehind",
+                                "sourceScreen":  "projects/138581135228193955/screens/node_11701109276211529164",
+                                "type":  "SCREEN_INSTANCE",
+                                "width":  390,
+                                "x":  4000
+                            },
+                            {
+                                "height":  884,
+                                "id":  "node_11733361048745372225",
+                                "label":  "Strict Routine Alarm — LeftBehind",
+                                "sourceScreen":  "projects/138581135228193955/screens/node_11733361048745372225",
+                                "type":  "SCREEN_INSTANCE",
+                                "width":  390,
+                                "x":  4490
+                            }
+                        ],
+    "sharingSettings":  {
+                            "accessType":  "RESTRICTED"
+                        },
+    "thumbnailScreenshot":  {
+                                "downloadUrl":  "https://lh3.googleusercontent.com/aida/ALJJyrAkxBWgbZwyhYfeliO9RH_Nd_7uQbtK4m-zi9zmNtFugIkwEmhDjV_vggeJg31TYoHSl1aPCVxaGBJt940PqHbbP_Rd8jwPchosN38_kobEGhFNUS2yDLLNfuJkNW5ZiskYIOdwKAN8YGfd0aez2CRXC3vlAYOhbFvQZbNN0hOPpXSh8QV-0Y0Kb680VZUyx5ea9cVF5PvW15HHt1bB0--QCwdV8V0pSa-7zEu3Lw",
+                                "name":  "projects/138581135228193955/files/12507828898041640198"
+                            },
+    "title":  "LeftBehind Tracking App UI",
+    "updateTime":  "2026-12-15T16:09:26.165683Z",
+    "visibility":  "PRIVATE"
+}

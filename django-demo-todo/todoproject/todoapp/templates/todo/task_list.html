@@ -1,0 +1,15 @@
+{% extends 'todo/base.html' %}
+{% block content %}
+<h3>Task list</h3>
+<button><a href="{% url 'add_task' %}">Add Task</a></button>
+{% for task in tasks %}
+<ul>
+    <li>{{task.title}} - {{task.description}}</li>
+    <button><a href="{% url 'update_task' task.id %}">Update</a></button>
+    <button><a href="{% url 'delete_task' task.id %}">Delete</a></button>
+</ul>
+{% empty %}
+<p>There are no tasks.</p>
+
+{% endfor %}
+{% endblock %}

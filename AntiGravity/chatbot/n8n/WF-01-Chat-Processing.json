@@ -1,0 +1,170 @@
+{
+  "name": "WF-01-Chat-Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "8cb6dcd8-cdc1-4c27-8f08-6b1bca371b85",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "chat-wh-01",
+      "name": "Webhook Chat",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [180, 300],
+      "webhookId": "8cb6dcd8-cdc1-4c27-8f08-6b1bca371b85"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst body = input.body || {};\nconst action = body.action || 'send';\nif (!['send', 'edit', 'regenerate'].includes(action)) {\n  return [{ json: { valid: false, status: 400, code: 'INVALID_INPUT', message: 'Action must be send, edit, or regenerate.' } }];\n}\n\nconst rawContent = body.content ?? body.message ?? body.chatInput;\nconst content = typeof rawContent === 'string' ? rawContent.trim() : '';\nif ((action === 'send' || action === 'edit') && (content.length < 1 || content.length > 8000)) {\n  return [{ json: { valid: false, status: 400, code: 'INVALID_INPUT', message: 'Message must be between 1 and 8,000 characters.' } }];\n}\n\nconst rawHistory = Array.isArray(body.history) ? body.history : [];\nconst recent = rawHistory.slice(-20).filter(m => m && typeof m.content === 'string' && m.content.trim().length > 0);\nconst promptTurns = recent.map(m => ({\n  role: m.role === 'assistant' ? 'model' : 'user',\n  parts: [{ text: m.content }]\n}));\n\nif (action === 'send' || action === 'edit') {\n  promptTurns.push({ role: 'user', parts: [{ text: content }] });\n}\n\nif (promptTurns.length === 0) {\n  return [{ json: { valid: false, status: 400, code: 'INVALID_INPUT', message: 'Conversation history or content is required.' } }];\n}\n\nconst MAX_CHARS = 48000;\nlet totalChars = promptTurns.reduce((sum, t) => sum + t.parts[0].text.length, 0);\nwhile (promptTurns.length > 1 && totalChars > MAX_CHARS) {\n  const removed = promptTurns.shift();\n  totalChars -= removed.parts[0].text.length;\n}\nwhile (promptTurns.length > 1 && promptTurns[0].role !== 'user') {\n  promptTurns.shift();\n}\n\nconst modelId = typeof body.model_id === 'string' && /^[a-z0-9._-]+$/i.test(body.model_id) ? body.model_id : 'gemini-2.5-flash';\n\nconst geminiPayload = {\n  systemInstruction: {\n    parts: [{\n      text: 'You are AetherChat, a helpful, accurate, and concise AI assistant. Format responses cleanly in Markdown when appropriate, and specify language tags on fenced code blocks.'\n    }]\n  },\n  contents: promptTurns,\n  generationConfig: {\n    temperature: 0.7,\n    topP: 0.95,\n    maxOutputTokens: 4096\n  }\n};\n\nreturn [{\n  json: {\n    valid: true,\n    action,\n    model_id: modelId,\n    gemini_payload: geminiPayload\n  }\n}];"
+      },
+      "id": "chat-val-02",
+      "name": "Validate & Build Gemini Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{ "value1": "={{ $json.valid }}", "value2": true }]
+        }
+      },
+      "id": "chat-if-val-03",
+      "name": "Valid Request?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.model_id }}:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-goog-api-key", "value": "={{ $env.GEMINI_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.gemini_payload) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "chat-gemini-04",
+      "name": "Call Google Gemini API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 240],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1500,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const geminiResp = $input.first().json;\nconst req = $('Validate & Build Gemini Payload').first().json;\n\nconst candidate = geminiResp.candidates?.[0];\nconst finishReason = candidate?.finishReason || 'UNKNOWN';\nconst parts = candidate?.content?.parts || [];\nconst assistantText = parts.map(p => p.text || '').join('').trim();\n\nif (!assistantText) {\n  const blocked = finishReason === 'SAFETY' || finishReason === 'RECITATION';\n  return [{\n    json: {\n      ok: false,\n      status: blocked ? 422 : 502,\n      code: blocked ? 'CONTENT_BLOCKED' : 'UPSTREAM_UNAVAILABLE',\n      message: blocked\n        ? 'The AI could not generate a response for this prompt due to safety guidelines.'\n        : 'The AI returned an empty response. Please try again.'\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ok: true,\n    payload: {\n      success: true,\n      reply: assistantText,\n      data: {\n        content: assistantText,\n        reply: assistantText,\n        model_used: req.model_id,\n        finish_reason: finishReason,\n        token_count: geminiResp.usageMetadata?.candidatesTokenCount || null,\n        created_at: new Date().toISOString()\n      }\n    }\n  }\n}];"
+      },
+      "id": "chat-fmt-05",
+      "name": "Format Gemini Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{ "value1": "={{ $json.ok }}", "value2": true }]
+        }
+      },
+      "id": "chat-if-ok-06",
+      "name": "Response Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1340, 180]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.payload }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "chat-resp-ok-07",
+      "name": "Respond Chat 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1580, 140]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: false, error: { code: $json.code || 'INVALID_INPUT', message: $json.message || 'Invalid request.', retryable: false, request_id: 'req_' + $execution.id } } }}",
+        "options": { "responseCode": "={{ $json.status || 400 }}" }
+      },
+      "id": "chat-resp-err-val",
+      "name": "Respond Client Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1580, 360]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first().json || {};\nconst status = Number(err.statusCode || err.httpCode || 502);\nconst msg = String(err.message || '');\n\nif (status === 429 || /rate|quota|429/i.test(msg)) {\n  return [{ json: { status: 429, code: 'RATE_LIMITED', message: 'The AI service is temporarily busy. Please wait a moment and retry.', retryable: true } }];\n}\nif (status === 408 || status === 504 || /timeout|ETIMEDOUT/i.test(msg)) {\n  return [{ json: { status: 504, code: 'AI_TIMEOUT', message: 'The AI took too long to respond. Please try again.', retryable: true } }];\n}\nreturn [{ json: { status: 502, code: 'UPSTREAM_UNAVAILABLE', message: 'Unable to reach the AI service right now. Please try again.', retryable: true } }];"
+      },
+      "id": "chat-fmt-gem-err",
+      "name": "Format Gemini Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: false, error: { code: $json.code, message: $json.message, retryable: $json.retryable, request_id: 'req_' + $execution.id } } }}",
+        "options": { "responseCode": "={{ $json.status }}" }
+      },
+      "id": "chat-resp-gem-err",
+      "name": "Respond Gemini Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1360, 420]
+    }
+  ],
+  "connections": {
+    "Webhook Chat": { "main": [[{ "node": "Validate & Build Gemini Payload", "type": "main", "index": 0 }]] },
+    "Validate & Build Gemini Payload": { "main": [[{ "node": "Valid Request?", "type": "main", "index": 0 }]] },
+    "Valid Request?": {
+      "main": [
+        [{ "node": "Call Google Gemini API", "type": "main", "index": 0 }],
+        [{ "node": "Respond Client Error", "type": "main", "index": 0 }]
+      ]
+    },
+    "Call Google Gemini API": {
+      "main": [
+        [{ "node": "Format Gemini Response", "type": "main", "index": 0 }],
+        [{ "node": "Format Gemini Error", "type": "main", "index": 0 }]
+      ]
+    },
+    "Format Gemini Error": {
+      "main": [[{ "node": "Respond Gemini Error", "type": "main", "index": 0 }]]
+    },
+    "Format Gemini Response": {
+      "main": [[{ "node": "Response Valid?", "type": "main", "index": 0 }]]
+    },
+    "Response Valid?": {
+      "main": [
+        [{ "node": "Respond Chat 200 OK", "type": "main", "index": 0 }],
+        [{ "node": "Respond Client Error", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "tags": ["aetherchat", "chat", "gemini"]
+}

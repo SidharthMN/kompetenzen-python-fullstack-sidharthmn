@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Events</title>
+    <style>
+        #colourButton{
+            background-color: lightblue;
+            color: black;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.5s , color 0.5s;
+
+        }
+        #colourButton:hover{
+            background-color: darkblue;
+            color: white;
+        }
+
+        #box{
+            width: 120px;
+            height: 80px;
+            background-color: lightgreen;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s, background-color 0.5s;
+        }
+
+        #box:hover{
+            background-color: orange;
+            transform: scale(1.1);
+        }
+
+        button{
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h3>Click Event</h3>
+    <button id="clickButton">Click Me</button>
+    <p id="clickResult"></p>
+    
+
+    <h3>Double-Click</h3>
+    <p id="doubleClick">Double click this paragraph</p>
+
+    <h3>mouse events sand hover colors</h3>
+    <button id="colourButton">hover me</button>
+    <p id="mouseText">move your mouse this text</p>
+
+    <h3>CSS Transformations</h3>
+    <div id="box" style="color: black; background-color: antiquewhite;
+    width: 200px; height: 200px; border: 1px solid white;">Hover over me</div>
+    <br>
+    <button id="rotateButton">rotate</button>
+    <button id="scaleButton">scale</button>
+    <button id="moveButton">move</button>
+    <button id="resetButton">reset</button>
+
+    <h3>Keyboard Events</h3>
+    <input type="text" id="nameInput" placeholder="type something">
+    <p id="keyResult"></p>
+
+    <h3>Form Activity</h3>
+    <form id="myForm">
+        <input type="text" id="useername" placeholder="Enter Your Nmae" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        document.getElementById("clickButton").addEventListener("click",function(event){
+            document.getElementById("clickResult").textContent="Button Clicked";
+            console.log("Target Element: ",event.target);
+            console.log("Target Type: ",event.type);
+        })
+
+        document.getElementById("doubleClick").addEventListener("dblclick",function(){
+            this.textContent="You double clicked this paragraph";
+        })
+
+        let mouseText=document.getElementById("mouseText")
+        mouseText.addEventListener("mouseover",function(){
+            this.style.color="red";
+
+        })
+
+        mouseText.addEventListener("mouseout",function(){
+            this.style.color="black";
+
+        })
+
+        let colourButton=document.getElementById("colourButton")
+        colourButton.addEventListener("mousedown",function(){
+            this.style.backgroundColor="green";
+
+        })
+
+        colourButton.addEventListener("mouseup",function(){
+            this.style.backgroundColor="purple";
+            
+        })
+        colourButton.addEventListener("mousemove",function(){
+            console.log("mouse is moving over the button")
+        })
+
+        let box = document.getElementById("box")
+        document.getElementById("rotateButton")
+        .addEventListener("click",function(){
+            box.style.transform="rotate(45deg)"
+        })
+
+        document.getElementById("scaleButton")
+        .addEventListener("click",function(){
+            box.style.transform="scale(1.5)"
+        })
+
+        document.getElementById("rotateButton")
+        .addEventListener("click",function(){
+            box.style.transform="rotate(45deg)"
+        })
+
+        document.getElementById("moveButton")
+        .addEventListener("click",function(){
+            box.style.transform="translateX(100px)"
+        })
+
+        document.getElementById("resetButton")
+        .addEventListener("click",function(){
+            box.style.transform="none"
+            box.style.backgroundColor="orange";
+        })
+
+        let nameInput = document.getElementById("nameInput");
+        nameInput.addEventListener("keydown",function(event){
+            document.getElementById("keyResult").textContent="key pressed:" + event.key;
+
+        })
+        nameInput.addEventListener("keyup",function(event){
+           console.log("key released: ",event.key);
+        })
+
+        nameInput.addEventListener("input",function(){
+           console.log("Current Value: ",this.value);
+        })
+
+        // nameInput.addEventListener("focus",function(){
+        //    this.style.backgroundColor="#34fae1"
+        // })
+
+        nameInput.addEventListener("blur",function(){
+           this.style.backgroundColor="#green"
+        })
+
+        document.getElementById("myForm").addEventListener("submit",function(){
+            event.preventDefault();
+            let username=document.getElementById("username").value;
+            document.getElementById("formResult").textContent="Welcome , "+username;
+        })
+
+        
+
+
+    </script>
+</body>
+</html>
